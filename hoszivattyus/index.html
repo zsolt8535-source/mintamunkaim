@@ -27,7 +27,7 @@ header{position:fixed;inset:0 0 auto;height:var(--fej);z-index:40;display:flex;a
 header::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#060a22b3,#060a2200)}
 /* az összeállásnál a kültéri egység fedele a menü alá csúszik: ott (csak ott) sötétebb, lágyan elhaló háttér a menü alatt; a --hs értéket a film adja */
 header::after{content:"";position:absolute;inset:0 0 -26px;z-index:-1;background:linear-gradient(#060a22f0 0,#060a22e6 66%,#060a2200);opacity:var(--hs,0);pointer-events:none}
-header.tomor{background:#0b1030f2;box-shadow:0 6px 24px #0004}
+header.tomor{background:#0b1030;box-shadow:0 6px 24px #0004}
 .logo{display:flex;align-items:center;gap:10px;font:850 22px/1 Mona,sans-serif;font-stretch:92%;text-decoration:none;white-space:nowrap}
 .logo svg{width:34px;height:30px}
 nav{display:flex;gap:26px;margin-left:auto}
@@ -328,7 +328,7 @@ footer .kesz{font-size:13px;opacity:.7}
   header .gomb{display:none}
   .gomb{white-space:normal;text-align:center;line-height:1.15;padding-top:12px;padding-bottom:12px}
   /* az alsó sáv (.savo) magassága = 66 px + env(safe-area-inset-bottom) (iPhone-on a home-csík miatt ~34 px-szel több); ami a sáv fölött áll (lépéskártya, görgess-jelzés, üzenet, lábléc), ugyanezt az env()-et megkapja */
-  .savo{display:grid;grid-template-columns:1fr 1.35fr;gap:8px;position:fixed;inset:auto 0 0;z-index:44;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#0b1030f5}
+  .savo{display:grid;grid-template-columns:1fr 1.35fr;gap:8px;position:fixed;inset:auto 0 0;z-index:44;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#0b1030}
   .savo .gomb{min-height:50px;padding:0 10px;font-size:16px;color:var(--ho)}
   .savo .gomb.tele{color:#1c0b02}
   .minta{top:calc((var(--fej) - 22px) / 2);bottom:auto;right:12px}
@@ -996,7 +996,8 @@ function kor(ts){
   const kulcs=mostani.toFixed(4)+'|'+FIT.s.toFixed(4)+'|'+kesz;
   if(kulcs!==utolso){utolso=kulcs;rajzFilm(mostani,p)}
   const csoMozog=rajzCso();
-  fejlec.classList.toggle('tomor',y+innerHeight*.5>SZ.filmTop+SZ.filmTeljes);
+  /* a menü már akkor tömör, amikor a színpad elindul kifelé: a film utolsó felirata ne fusson át a logón */
+  fejlec.classList.toggle('tomor',y>SZ.filmTop+SZ.filmH+8);
   if(mostani!==tc||csoMozog)ebreszt();
 }
 function ebreszt(){if(!fut){fut=true;requestAnimationFrame(kor)}}
