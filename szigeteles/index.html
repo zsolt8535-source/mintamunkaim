@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#07101f">
+<title>Cégneved · Homlokzati hőszigetelés (minta)</title>
+<link rel="preload" as="image" href="kepek/uj-ho.webp" media="(min-width:861px)"><link rel="preload" as="image" href="kepek/uj-ho-m.webp" media="(max-width:860px)">
+<link rel="preload" as="image" href="kepek/regi-ho.webp" media="(min-width:861px)"><link rel="preload" as="image" href="kepek/regi-ho-m.webp" media="(max-width:860px)">
+<style>
+@font-face{font-family:Bar;src:url(betu/BarlowCondensed-800-latin.woff2) format('woff2');font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193}
+@font-face{font-family:Bar;src:url(betu/BarlowCondensed-800-latin-ext.woff2) format('woff2');font-weight:800;font-display:swap;unicode-range:U+0100-024F}
+@font-face{font-family:Fig;src:url(betu/Figtree-latin.woff2) format('woff2');font-weight:300 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193}
+@font-face{font-family:Fig;src:url(betu/Figtree-latin-ext.woff2) format('woff2');font-weight:300 900;font-display:swap;unicode-range:U+0100-024F}
+
+:root{--ej:#07101f;--narancs:#e8481c;--sarga:#ffd23f;--kek:#1c6cff;--papir:#f5f3ee;--fej:76px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.55 Fig,system-ui,sans-serif;color:var(--ej);background:var(--papir);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2{font-family:Bar,sans-serif;font-weight:800;text-transform:uppercase;line-height:.95;text-wrap:balance}
+h2{font-size:clamp(44px,6.4vw,88px)}
+.gomb{display:inline-block;font:800 19px/1.2 Fig;text-decoration:none;background:var(--sarga);color:#111;padding:18px 30px;border-radius:50px;border:0;cursor:pointer;text-align:center}
+header{position:fixed;inset:0 0 auto 0;z-index:20;height:var(--fej);display:flex;align-items:center;gap:34px;padding:0 clamp(18px,4vw,56px);color:#fff;font-weight:600;font-size:17px;transition:background .25s}
+header.tomor{background:var(--ej)}
+header .nev{font-weight:900;font-size:24px;margin-right:auto;text-decoration:none}
+header nav{display:flex;gap:30px}
+header nav a{text-decoration:none}
+header .gomb{font-size:16px;padding:11px 22px;background:#fff}
+
+/* nyitó */
+.nyito{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1100px;background:var(--ej);color:#fff;overflow:hidden}
+.szinpad{position:absolute;inset:0;touch-action:pan-y;cursor:ew-resize;--v:50%;user-select:none;-webkit-user-select:none}
+.szinpad picture{display:contents}
+.szinpad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 80%;pointer-events:none}
+.szinpad .szem{opacity:0;transition:opacity .5s}
+.szinpad.szemmel .szem{opacity:1}
+.ho{clip-path:inset(0 calc(100% - var(--v)) 0 0)}
+.fatyol{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,10,24,.8) 0,rgba(4,10,24,.4) 22%,rgba(4,10,24,0) 34%,rgba(4,10,24,0) 76%,rgba(4,10,24,.82) 100%)}
+.nyito h1{position:absolute;left:0;right:0;top:calc(var(--fej) + 6px);text-align:center;font-size:min(7.4vw,12.5vh,140px);line-height:1;padding:0 16px;white-space:nowrap;pointer-events:none;text-shadow:0 4px 24px rgba(0,0,0,.55);z-index:2}
+.nyito h1 span{display:inline-block;margin:0 .1em}
+.vonal{position:absolute;top:calc(var(--fej) + 10px + min(7.4vw,12.5vh,140px));bottom:0;left:var(--v);width:3px;margin-left:-1.5px;background:#fff}
+.fogo{position:absolute;left:50%;top:46%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:#fff;color:var(--ej);border:0;font:800 20px Fig;cursor:ew-resize;box-shadow:0 6px 24px rgba(0,0,0,.4);touch-action:pan-y}
+.fogo:focus-visible{outline:4px solid var(--sarga);outline-offset:3px}
+.jel{position:absolute;bottom:170px;font:700 18px Fig;padding:8px 16px;border-radius:8px;pointer-events:none;white-space:nowrap;transition:opacity .2s}
+.jel.bal{left:clamp(18px,4vw,56px);background:var(--narancs)}
+.jel.jobb{right:clamp(18px,4vw,56px);background:var(--kek)}
+.also{position:absolute;left:clamp(18px,4vw,56px);right:clamp(18px,4vw,56px);bottom:48px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;pointer-events:none;z-index:2}
+.valto{display:inline-flex;gap:4px;padding:5px;border-radius:50px;background:rgba(7,16,31,.82);pointer-events:auto}
+.valto button{font:700 16px/1.2 Fig;color:#fff;background:none;border:0;border-radius:40px;padding:12px 18px;cursor:pointer;white-space:nowrap}
+.valto button[aria-pressed=true]{background:#fff;color:var(--ej)}
+.skala{display:inline-block;width:70px;height:9px;border-radius:9px;margin:0 6px;background:linear-gradient(90deg,#0c1b66,#2447b8,#5b33b5,#b8267a,#ea3f2a,#ff8c12,#ffd83a)}
+.nyito.szemmel .hoskala{display:none}
+.also .gomb{pointer-events:auto}
+.illu{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:12.5px;opacity:.85;pointer-events:none;padding:0 110px;z-index:2}
+
+section{--pad:clamp(64px,9vw,120px);padding:var(--pad) clamp(18px,4vw,56px);scroll-margin-top:calc(var(--fej) + 32px - var(--pad))}
+.bent{max-width:1180px;margin:0 auto}
+.cimke{font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#b7340f;margin-bottom:14px}
+.bevezeto{max-width:34em;margin-top:18px;font-size:20px}
+
+/* rétegek */
+.retegek{background:var(--sarga)}
+.retegek .cimke{color:var(--ej)}
+.fal-sor{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;margin-top:48px}
+.fal{display:flex;gap:10px;height:420px;perspective:900px}
+.fal i{border-radius:6px;box-shadow:10px 14px 24px rgba(60,40,0,.22)}
+.fal i:nth-child(1){flex:5;background:repeating-linear-gradient(0deg,#d9cdb8 0 3px,transparent 3px 26px),#b4532f}
+.fal i:nth-child(2){flex:1;background:#7d8086}
+.fal i:nth-child(3){flex:4.6;background:radial-gradient(circle,#fff 3px,transparent 4px) 0 0/15px 15px,#e8e5dc}
+.fal i:nth-child(4){flex:.9;background:repeating-linear-gradient(0deg,#3fd0a0 0 2px,transparent 2px 13px),repeating-linear-gradient(90deg,#3fd0a0 0 2px,transparent 2px 13px),#7c838a}
+.fal i:nth-child(5){flex:1.1;background:#c9c3b6}
+.fal i:nth-child(6){flex:1.5;background:#e8742a}
+.js .fal i{opacity:0;transform:translateY(40px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.js .fal.lathato i{opacity:1;transform:none}
+.fal i:nth-child(2){transition-delay:.14s!important}.fal i:nth-child(3){transition-delay:.28s!important}.fal i:nth-child(4){transition-delay:.42s!important}.fal i:nth-child(5){transition-delay:.56s!important}.fal i:nth-child(6){transition-delay:.7s!important}
+ol{list-style:none;counter-reset:n}
+ul{list-style:none}
+.lista li{counter-increment:n;display:flex;gap:18px;align-items:baseline;padding:13px 0;border-top:2px solid rgba(7,16,31,.2);font-weight:800;font-size:21px}
+.lista li::before{content:counter(n);font:800 30px Bar;min-width:22px}
+.lista small{display:block;font-weight:500;font-size:16px;line-height:1.4}
+
+/* wekerle */
+.wekerle{background:var(--ej);color:#fff}
+.wekerle .cimke{color:var(--sarga)}
+.savok{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.savok li{border-radius:18px;padding:24px;background:#16233b}
+.savok li:nth-child(2){background:var(--kek)}
+.savok li:nth-child(3){background:var(--narancs)}
+.savok b{display:block;font:800 clamp(46px,7vw,92px)/1 Bar}
+.savok span{display:block;margin-top:8px;font-weight:700;font-size:17px;line-height:1.35}
+.feltetel{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.feltetel li{border-top:2px solid rgba(255,255,255,.2);padding:14px 0;font-size:17px}
+.forras{margin-top:22px;font-size:14px;color:#c8cfdc}
+.forras a{color:#fff}
+
+/* menet */
+.lepesek{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:48px}
+.lepesek li{counter-increment:n;border-top:6px solid var(--narancs);padding-top:18px}
+.lepesek li::before{content:counter(n);font:800 64px/1 Bar;color:var(--narancs)}
+.lepesek h3{font-size:22px;line-height:1.25;margin:10px 0 8px}
+.lepesek p{font-size:17px}
+
+/* munkák */
+.munkak{background:#fff}
+.kepsor{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+figure{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:#ddd}
+figure img{width:100%;height:100%;object-fit:cover}
+figcaption{position:absolute;left:12px;bottom:12px;background:#fff;border-radius:30px;padding:6px 14px;font-size:14px;font-weight:700}
+
+/* kérdések */
+details{border-top:2px solid rgba(7,16,31,.15);padding:20px 0}
+details:last-child{border-bottom:2px solid rgba(7,16,31,.15)}
+summary{cursor:pointer;font-weight:800;font-size:21px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:28px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;max-width:42em}
+.gyik .lista-kerdes{margin-top:40px}
+
+/* kapcsolat */
+.kapcsolat{background:var(--narancs);color:#fff}
+.kapcsolat .cimke{color:#fff}
+.ket{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.elerheto{margin-top:30px;font-weight:700;font-size:22px}
+form{background:#fff;color:var(--ej);border-radius:24px;padding:30px;display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:700;font-size:16px}
+input,select,textarea{font:500 17px Fig;color:var(--ej);padding:14px;border:2px solid #d5d8de;border-radius:12px;background:#fff;width:100%;min-width:0}
+form .gomb{background:var(--ej);color:#fff}
+.valasz{font-weight:700;min-height:1.5em}
+footer{background:var(--ej);color:#c8cfdc;padding:40px clamp(18px,4vw,56px) calc(40px + env(safe-area-inset-bottom));font-size:15px;display:grid;gap:8px;text-align:center}
+.minta{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;font-size:11.5px;font-weight:700;background:#fff;color:var(--ej);border:1px solid rgba(7,16,31,.3);border-radius:20px;padding:3px 9px;pointer-events:none}
+.savalul{display:none}
+
+header a{white-space:nowrap}
+@media (max-width:1080px){header{gap:18px;font-size:15px}header nav{gap:16px}header .nev{font-size:21px}header .gomb{font-size:14px;padding:10px 16px}}
+@media (max-width:860px){
+ :root{--fej:60px}
+ header{background:var(--ej);gap:12px}
+ header nav,header .gomb{display:none}
+ header .nev{font-size:21px}
+ /* telefonon a szöveg és a kép külön sávban */
+ .nyito{display:flex;flex-direction:column;padding-top:var(--fej);height:auto;min-height:100vh;min-height:100svh;max-height:none}
+ .nyito h1{position:static;order:0;font-size:min(15vw,74px);line-height:.94;white-space:normal;padding:16px 14px 14px;text-shadow:none}
+ .nyito h1 span{display:block;margin:0}
+ .szinpad img{object-position:50% 50%}
+ .szinpad{position:relative;inset:auto;order:1;flex:1 0 300px}
+ .valto{align-self:center}
+ .valto button{font-size:15px;padding:10px 15px}
+ .fatyol{display:none}
+ .vonal{top:0}
+ .fogo{top:50%}
+ .jel{bottom:12px;font-size:14px;padding:6px 11px}
+ .jel.bal{left:10px}.jel.jobb{right:10px}
+ .also{position:static;order:2;flex-direction:column;align-items:stretch;gap:12px;padding:16px 18px 6px;text-align:center}
+ .illu{position:static;order:3;padding:6px 16px 12px;line-height:1.6}
+ .fal-sor,.ket{grid-template-columns:1fr;gap:34px}
+ .fal{height:230px;gap:6px}
+ .savok{gap:8px;margin-top:30px}
+ .savok li{padding:14px 10px;border-radius:14px}
+ .savok span{font-size:13.5px}
+ .feltetel{grid-template-columns:1fr}
+ .lepesek{grid-template-columns:1fr 1fr;gap:22px 16px}
+ .kepsor{grid-template-columns:1fr}
+ figure{aspect-ratio:4/3}
+ .savalul{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:25;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--ej);transform:translateY(105%);transition:transform .3s}
+ .savalul.kint{transform:none}
+ .savalul .gomb{flex:1;font-size:17px;padding:13px 10px}
+ .savalul .gomb.masodik{background:#fff}
+ .minta{top:19px;bottom:auto;right:14px}
+ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+}
+@media (max-width:420px){.lepesek{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .fal i{opacity:1;transform:none;transition:none}.savalul{transition:none}}
+</style>
+</head>
+<body>
+<header id="fejlec">
+ <a class="nev" href="#teteje">Cégneved</a>
+ <nav><a href="#retegek">Hőszigetelés</a><a href="#wekerle">Wekerle+</a><a href="#menet">Így dolgozunk</a><a href="#munkak">Munkáink</a><a href="#kerdesek">Kérdések</a></nav>
+ <a class="gomb" href="#kapcsolat">Felmérést kérek</a>
+</header>
+<main id="teteje">
+<div class="nyito" id="nyito">
+ <h1><span>Hol szökik el</span><span>a meleg?</span></h1>
+ <div class="szinpad" id="szinpad">
+  <picture><source media="(max-width:860px)" srcset="kepek/uj-ho-m.webp"><img src="kepek/uj-ho.webp" alt="Hőkamera-szerű nézet: a szigetelt ház fala hideg, kék-lila"></picture>
+  <picture><source media="(max-width:860px)" srcset="kepek/regi-ho-m.webp"><img class="ho" src="kepek/regi-ho.webp" alt="Hőkamera-szerű nézet: a szigeteletlen ház fala meleg, ömlik a hő"></picture>
+  <picture><source media="(max-width:860px)" srcset="kepek/uj-m.webp"><img class="szem" src="kepek/uj.webp" alt="Felújított, szigetelt kockaház"></picture>
+  <picture><source media="(max-width:860px)" srcset="kepek/regi-m.webp"><img class="ho szem" src="kepek/regi.webp" alt="Régi, szigetelés nélküli kockaház, lepergett vakolattal"></picture>
+  <div class="fatyol"></div>
+  <div class="vonal"><button class="fogo" id="fogo" role="slider" aria-label="Szigetelés előtte és utána" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">‹ ›</button></div>
+  <span class="jel bal">Szigetelés nélkül</span>
+  <span class="jel jobb">Szigetelve</span>
+ </div>
+ <div class="also">
+  <div class="valto" role="group" aria-label="Nézet"><button type="button" aria-pressed="true" data-nezet="ho">Hőkamerával</button><button type="button" aria-pressed="false" data-nezet="szem">Szabad szemmel</button></div>
+  <a class="gomb" href="#kapcsolat">Helyszíni felmérést kérek →</a>
+ </div>
+ <small class="illu">Húzza el a vonalat. <span class="hoskala">hideg<i class="skala"></i>meleg ·</span> Illusztráció AI-val készült képekből, nem hőkamerás mérés.</small>
+</div>
+
+<section class="retegek" id="retegek"><div class="bent">
+ <p class="cimke">Homlokzati hőszigetelés</p>
+ <h2>Hat réteg.<br>Egy meleg otthon.</h2>
+ <p class="bevezeto">Megmutatjuk, mi kerül a falára, és milyen sorrendben.</p>
+ <div class="fal-sor">
+  <div class="fal" id="fal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <ol class="lista">
+   <li><div>Falazat<small>Ezt mérjük fel először.</small></div></li>
+   <li><div>Ragasztó<small>Ez rögzíti a lemezt a falhoz.</small></div></li>
+   <li><div>Szigetelőlemez<small>Ez tartja bent a meleget.</small></div></li>
+   <li><div>Üvegszövet háló<small>Ragasztóba ágyazva fogja össze a felületet.</small></div></li>
+   <li><div>Alapozó<small>Előkészíti a felületet a vakolathoz.</small></div></li>
+   <li><div>Színes vakolat<small>Ez látszik, és ez védi a rétegeket.</small></div></li>
+  </ol>
+ </div>
+</div></section>
+
+<section class="wekerle" id="wekerle"><div class="bent">
+ <p class="cimke">Wekerle+ Családi Ház Program</p>
+ <h2>A hőszigetelés is támogatható</h2>
+ <p class="bevezeto">A meghirdetett indulás: 2027. február. A vissza nem térítendő rész azon múlik, milyen energetikai besorolású a ház a felújítás előtt.</p>
+ <ul class="savok">
+  <li><b>0%</b><span>A–C besorolás: nincs támogatás</span></li>
+  <li><b>30%</b><span>D–G besorolás</span></li>
+  <li><b>50%</b><span>H–I besorolás</span></li>
+ </ul>
+ <ul class="feltetel">
+  <li>Energetikai tanúsítvány kell a felújítás előtt és után.</li>
+  <li>A felújítással legalább 30% energiamegtakarítást kell elérni.</li>
+  <li>A költségeket számlával kell igazolni, és önerő is szükséges.</li>
+  <li>A támogatás a program hiteléhez jár: a tőkéből vonják le.</li>
+ </ul>
+ <p class="forras">2026. december 4-i állapot. Tájékoztatás, nem ajánlat és nem ígéret; további feltételek is vannak, és a részletek változhatnak. Forrás: <a href="https://wekerle.kormany.hu/" target="_blank" rel="noopener">wekerle.kormany.hu</a></p>
+</div></section>
+
+<section id="menet"><div class="bent">
+ <p class="cimke">Így dolgozunk</p>
+ <h2>Négy lépés, meglepetés nélkül</h2>
+ <ol class="lepesek">
+  <li><h3>Felmérés a helyszínen</h3><p>Megnézzük a falakat, a lábazatot és a nyílások környékét.</p></li>
+  <li><h3>Írásos ajánlat</h3><p>Leírjuk, milyen anyag kerül fel, mennyiért és mikor.</p></li>
+  <li><h3>Állványozás, szigetelés</h3><p>Rétegről rétegre haladunk, és szólunk, hol tartunk.</p></li>
+  <li><h3>Vakolás, átadás</h3><p>Együtt körbejárjuk a házat, és átbeszéljük a munkát.</p></li>
+ </ol>
+</div></section>
+
+<section class="munkak" id="munkak"><div class="bent">
+ <p class="cimke">Munkáink</p>
+ <h2>Munkáink képekben</h2>
+ <p class="bevezeto">Ezek mintafotók. A kész oldalon a cég saját munkáinak előtte és utána képei állnak itt.</p>
+ <div class="kepsor">
+  <figure><img loading="lazy" src="kepek/kerti.webp" width="900" height="609" alt="Családi ház kerttel"><figcaption>Mintafotó</figcaption></figure>
+  <figure><img loading="lazy" src="kepek/felmeres.webp" width="900" height="601" alt="Mérés mérőszalaggal egy ablaknál"><figcaption>Mintafotó</figcaption></figure>
+  <figure><img loading="lazy" src="kepek/tegla.webp" width="900" height="600" alt="Téglahomlokzat három ablakkal"><figcaption>Mintafotó</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="gyik" id="kerdesek"><div class="bent">
+ <p class="cimke">Gyakori kérdések</p>
+ <h2>Mielőtt hívna</h2>
+ <div class="lista-kerdes">
+  <details><summary>Milyen vastag szigetelés kell?</summary><p>A fal anyagától, állapotától és a céljától függ. A felmérésen megnézzük, és az ajánlatban leírjuk, mit javaslunk és miért.</p></details>
+  <details><summary>Mennyibe kerül?</summary><p>A felülettől, az anyagtól, a vastagságtól és az állványozástól függ. Pontos árat felmérés után, írásban adunk.</p></details>
+  <details><summary>Télen is lehet dolgozni?</summary><p>A ragasztók és vakolatok gyártói legalacsonyabb hőmérsékletet írnak elő. Az időpontot ehhez igazítjuk.</p></details>
+ </div>
+</div></section>
+
+<section class="kapcsolat" id="kapcsolat"><div class="bent ket">
+ <div>
+  <p class="cimke">Kapcsolat</p>
+  <h2>Kérjen felmérést</h2>
+  <p class="bevezeto">Írja meg, hol a ház és mekkora, és visszahívjuk.</p>
+  <p class="elerheto">+36 00 000 0000<br>pelda@cegneved.hu</p>
+ </div>
+ <form id="urlap">
+  <label>Név<input autocomplete="name" required></label>
+  <label>Telefonszám<input type="tel" autocomplete="tel" required></label>
+  <label>Település<input autocomplete="address-level2"></label>
+  <label>Milyen házat szigetelnénk?<select><option>Kockaház</option><option>Sorház</option><option>Új építés</option><option>Egyéb</option></select></label>
+  <label>Üzenet<textarea rows="3"></textarea></label>
+  <button class="gomb" type="submit">Visszahívást kérek</button>
+  <p class="valasz" id="valasz" role="status"></p>
+ </form>
+</div></section>
+</main>
+<footer>
+ <p>Kitalált szolgáltató, bemutató oldal.</p>
+ <p>Készítette: Klima Zsolt · <a href="https://onlinekatapultstudio.hu/" target="_blank" rel="noopener">Online Katapult Stúdió</a></p>
+</footer>
+<div class="savalul" id="sav"><a class="gomb masodik" href="#kapcsolat">Hívás</a><a class="gomb" href="#kapcsolat">Felmérést kérek</a></div>
+<div class="minta">MINTA</div>
+<script>
+(()=>{
+document.documentElement.classList.add('js');
+const $=i=>document.getElementById(i), sz=$('szinpad'), fogo=$('fogo'), fej=$('fejlec'), sav=$('sav'), nyito=$('nyito');
+const bal=sz.querySelector('.jel.bal'), jobb=sz.querySelector('.jel.jobb');
+const keves=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let v=50, anim=0;
+const allit=u=>{v=Math.max(0,Math.min(100,u));sz.style.setProperty('--v',v+'%');fogo.setAttribute('aria-valuenow',Math.round(v));bal.style.opacity=v<30?0:1;jobb.style.opacity=v>70?0:1;};
+const megall=()=>{cancelAnimationFrame(anim);anim=0;indult=true;};
+let indult=false;
+/* nyitó mozgás: a vonal egyszer végighúzódik, a forró ház „lehűl” */
+function soproget(){
+ if(indult||keves)return; indult=true;
+ let t0=null;
+ const lep=t=>{t0??=t;const p=Math.min(1,(t-t0)/2600),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+  allit(p<1?96+(46-96)*e:46); anim=p<1?requestAnimationFrame(lep):0;};
+ anim=requestAnimationFrame(lep);
+}
+if(!keves){
+ allit(96);
+ const kepek=[...sz.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}));
+ Promise.all(kepek).then(()=>setTimeout(soproget,500));
+}
+/* húzás ujjal és egérrel; függőleges görgetést nem fog meg */
+let huz=false, kezd=null;
+const hely=e=>{const r=sz.getBoundingClientRect();allit((e.clientX-r.left)/r.width*100);};
+const indit=e=>{huz=true;megall();sz.setPointerCapture(e.pointerId);hely(e);};
+sz.addEventListener('pointerdown',e=>{if(e.button)return;if(e.pointerType==='mouse')indit(e);else kezd={x:e.clientX,y:e.clientY};});
+/* érintésnél csak egyértelműen oldalirányú mozdulat húz, a görgetés nem mozdítja */
+sz.addEventListener('pointermove',e=>{if(huz)return hely(e);if(!kezd)return;const dx=Math.abs(e.clientX-kezd.x),dy=Math.abs(e.clientY-kezd.y);if(dx>8&&dx>1.5*dy)indit(e);});
+const vege=()=>{huz=false;kezd=null;};
+sz.addEventListener('pointerup',vege);sz.addEventListener('pointercancel',vege);
+fogo.addEventListener('keydown',e=>{const d={ArrowLeft:-5,ArrowRight:5,Home:-100,End:100}[e.key];if(d){e.preventDefault();megall();allit(v+d);}});
+/* fejléc és alsó sáv */
+const gorget=()=>{fej.classList.toggle('tomor',scrollY>10);const r=nyito.getBoundingClientRect(),k=$('kapcsolat').getBoundingClientRect();
+ sav.classList.toggle('kint',r.bottom<innerHeight*.55&&k.top>innerHeight*.5);};
+addEventListener('scroll',gorget,{passive:true});addEventListener('resize',gorget);gorget();
+/* rétegek */
+new IntersectionObserver((l,o)=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add('lathato');o.disconnect();}}),{threshold:.35}).observe($('fal'));
+$('urlap').addEventListener('submit',e=>{e.preventDefault();$('valasz').textContent='Ez bemutató oldal, az űrlap nem küld üzenetet.';});
+})();
+</script>
+<script>
+for(const g of document.querySelectorAll('.valto button'))g.addEventListener('click',()=>{const sz=g.dataset.nezet==='szem';
+ for(const id of ['szinpad','nyito'])document.getElementById(id).classList.toggle('szemmel',sz);
+ for(const m of document.querySelectorAll('.valto button'))m.setAttribute('aria-pressed',m===g)});
+</script>
+</body>
+</html>
