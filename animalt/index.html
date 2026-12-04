@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="format-detection" content="telephone=no,email=no,address=no,date=no">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230b1530'/%3E%3Cpath d='M16 6v20M7 11l18 10M7 21l18-10' stroke='%23ff8a3c' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<title>Cégneved · Klíma: hűt és fűt (minta)</title>
+<style>
+@font-face{font-family:Mona;src:url(betu/MonaSans-var-latin.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:Mona;src:url(betu/MonaSans-var-latin-ext.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
+:root{--ej:#0b1530;--tinta:#142038;--halk:#55627a;--lap:#f6f3ec;--feher:#fff;--narancs:#ff5a1f;--hideg:#2e7bd6;--hideg-vil:#bfe3ff;--meleg:#ff8a3c;--meleg-vil:#ffd9ad;--fej:68px;--H:100svh}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:17px/1.55 Mona,system-ui,sans-serif;color:var(--tinta);background:var(--lap);overflow-x:clip;text-wrap:pretty}
+img{display:block;max-width:100%}
+h1,h2,h3{font-weight:800;font-stretch:90%;letter-spacing:-.01em;line-height:1.12;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid #ffb27a;outline-offset:3px}
+.nb{white-space:nowrap}
+.gomb{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:50px;padding:0 24px;border-radius:99px;border:2px solid transparent;font:750 16px/1 Mona,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.gomb:hover{transform:translateY(-2px)}
+.gomb.tele{background:var(--narancs);color:#1d0a02;box-shadow:0 10px 30px -10px #ff5a1fcc}
+.gomb.ures{border-color:currentColor;background:transparent;color:inherit}
+
+/* ---------- fejléc ---------- */
+header{position:fixed;inset:0 0 auto;height:var(--fej);z-index:40;display:flex;align-items:center;gap:28px;padding:0 max(18px,3.2vw,env(safe-area-inset-right,0px)) 0 max(18px,3.2vw,env(safe-area-inset-left,0px));color:#fff;background:linear-gradient(#0b1530d9,#0b153000);transition:background .3s}
+header.tomor{background:#0b1530f2}
+.logo{display:flex;align-items:center;gap:10px;font:800 21px/1 Mona,sans-serif;font-stretch:92%;text-decoration:none;white-space:nowrap}
+.logo svg{width:32px;height:32px}
+.menugomb{display:none;appearance:none;border:1px solid #ffffff55;background:#ffffff1a;color:#fff;border-radius:99px;padding:9px 16px;font:700 15px/1 Mona,system-ui,sans-serif;cursor:pointer;align-items:center;gap:8px}
+nav{display:flex;gap:26px;margin-left:auto}
+nav a{text-decoration:none;font-weight:600;font-size:15.5px;opacity:.92;padding:8px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--narancs);opacity:1}
+header .gomb{min-height:42px;padding:0 20px;font-size:15px}
+
+/* ---------- hős: a film ---------- */
+#film{position:relative;height:calc(var(--H) * 6.2);background:var(--ej)}
+.szin{position:sticky;top:0;height:var(--H);overflow:hidden;background:var(--ej);isolation:isolate}
+.vilag{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;opacity:0;transition:opacity .6s ease}
+.vilag.kesz{opacity:1}
+.csop{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility 0s .55s}
+.csop.aktiv{opacity:1;visibility:visible;transition:opacity .55s ease,visibility 0s}
+.csop img{position:absolute;left:0;top:0;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.utana{-webkit-mask-image:radial-gradient(circle at var(--ax) var(--ay),#000 0,#000 var(--r0),transparent var(--r1));mask-image:radial-gradient(circle at var(--ax) var(--ay),#000 0,#000 var(--r0),transparent var(--r1))}
+.hok{opacity:0}
+.gyuru{position:absolute;border-radius:50%;pointer-events:none;opacity:0;border:3px solid #ffffffb3;box-shadow:0 0 40px 6px #ffffff55,inset 0 0 40px 6px #ffffff33;will-change:transform,opacity}
+.aramlas{position:absolute;pointer-events:none;opacity:0;will-change:opacity;overflow:visible}
+.aramlas path{fill:none;stroke-linecap:round}.aramlas .s{stroke-linecap:butt;stroke-width:14;opacity:.2;filter:blur(5px)}.aramlas .d{stroke-width:5;stroke-dasharray:.1 16;animation:flow 2.2s linear infinite}.aramlas .d1{animation-duration:2.7s}.aramlas .d2{animation-duration:3.2s}@keyframes flow{to{stroke-dashoffset:-160}}
+.aramlas .f{transform-box:fill-box;transform-origin:50% 0;animation:fuj 3.6s ease-out infinite;opacity:0}
+.aramlas .f1{animation-delay:.9s}.aramlas .f2{animation-delay:1.8s}.aramlas .f3{animation-delay:2.7s}
+@keyframes fuj{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0px),300px) scale(2.3,2.6)}}
+.csop.nyar .aramlas{color:var(--hideg-vil)}
+.csop.tel .aramlas{color:var(--meleg-vil)}
+.csop.nyar .aramlas .f{--dx:30px}.csop.tel .aramlas .f{--dx:0px;animation-duration:2.6s}
+@keyframes folyik{to{stroke-dashoffset:-54}}
+.fed{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 62% 78% at 0 12%,#08122dd1 0,#08122da3 42%,#08122d00 100%),linear-gradient(#08122d73,#08122d00 14%),linear-gradient(0deg,#08122d80,#08122d00 16%)}
+.szoveg{position:absolute;left:max(20px,3.6vw,env(safe-area-inset-left,0px));top:calc(var(--fej) + clamp(18px,5vh,56px));width:min(520px,42vw);color:#fff;z-index:3}
+.szoveg h1{font-size:clamp(30px,3.5vw,50px);position:relative;min-height:2.24em}
+.szoveg h1 span{position:absolute;left:0;top:0;opacity:0;transition:opacity .5s}
+.szoveg h1 span.aktiv{opacity:1}
+.szoveg .al{margin-top:14px;font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:#e6edfa}
+.kapcs{margin-top:22px;display:inline-grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:99px;background:#ffffff26;border:1px solid #ffffff55}
+.kapcs button{appearance:none;border:0;background:transparent;color:#fff;font:750 16px/1 Mona,system-ui,sans-serif;padding:13px 26px;border-radius:99px;cursor:pointer;min-width:112px;display:flex;align-items:center;justify-content:center;gap:9px;transition:background .3s,color .3s}
+.kapcs button i{width:10px;height:10px;border-radius:50%;background:var(--hideg-vil);display:block}
+.kapcs button[data-m=tel] i{background:var(--meleg)}
+.kapcs button[aria-pressed=true]{background:#fff;color:var(--ej)}
+.also{transform:translateZ(0);position:absolute;left:max(20px,3.6vw,env(safe-area-inset-left,0px));right:max(20px,3.6vw,env(safe-area-inset-right,0px));bottom:calc(26px + env(safe-area-inset-bottom,0px));z-index:3;display:flex;align-items:flex-end;gap:22px;color:#fff;pointer-events:none}
+.homerseklet{flex:none;padding:12px 18px;border-radius:18px;background:#0b1530d9;border:1px solid #ffffff2e;min-width:132px}
+.homerseklet b{display:block;font:800 30px/1 Mona,sans-serif;font-stretch:90%;font-variant-numeric:tabular-nums}
+.homerseklet small{display:block;margin-top:5px;font-size:12.5px;color:#c9d6ee}
+/* a három felirat egymás fölé rakva, EGY rácscellában: a doboz mérete a leghosszabb szövegé, állandó (mérés: ugralas-meres/) */
+.felirat{position:relative;flex:1;min-height:3.2em;max-width:520px;display:grid;align-items:end}
+.felirat p{grid-area:1/1;margin:0;font-size:clamp(15px,1.25vw,18px);line-height:1.45;opacity:0;transition:opacity .35s;text-shadow:0 1px 6px #08122dcc}
+.felirat p.aktiv{opacity:1}
+.jelmagy{flex:none;display:flex;flex-direction:column;gap:6px;align-items:stretch;opacity:0;transition:opacity .35s;font-size:14px;color:#fff;text-align:center;text-shadow:0 1px 5px #08122dcc}
+.jelmagy i{display:block;height:12px;border-radius:99px;min-width:260px;background:linear-gradient(90deg,#231a9c,#1f6fdc,#6a3ca8,#d0364b,#ff8a1f,#ffde4a)}
+.jelmagy div{display:flex;justify-content:space-between}
+.jelmagy em{font-style:normal;color:#c9d6ee}
+.gorgess{position:absolute;left:50%;bottom:calc(8px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3;font-size:12.5px;color:#fff;opacity:.8;letter-spacing:.04em;pointer-events:none;transition:opacity .3s}
+.minta{position:fixed;right:14px;top:calc(var(--fej) + 8px);z-index:45;font:700 11px/1 Mona,sans-serif;letter-spacing:.2em;color:#fff;background:#0b1530b3;border:1px solid #ffffff44;border-radius:99px;padding:6px 10px;pointer-events:none;opacity:.8}
+
+/* ---------- tartalom ---------- */
+main{position:relative;background:var(--lap)}
+.resz{--pad:clamp(56px,8vw,104px);padding:var(--pad) 0}
+/* horgony-ugrás: a címke a fejléc alatt 28 px-re áll (a fejléc valós magasságát a JS méri: --fejlec-mag); mérő: docs/ugralas-meres/horgony-meres.mjs */
+section[id]{scroll-margin-top:calc(var(--fejlec-mag,var(--fej)) + 28px - var(--pad,0px))}
+#szolgaltatas{--pad:0px}
+.be{width:min(1180px,100% - 2*max(20px,3.6vw));margin:0 auto}
+.jel{font:750 13px/1 Mona,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--hideg);margin-bottom:14px}
+h2{font-size:clamp(28px,3vw,42px);max-width:22em}
+.bev{margin-top:14px;max-width:38em;font-size:18px;color:var(--halk)}
+.ketto{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px}
+.kartya{background:var(--feher);border-radius:22px;overflow:hidden;box-shadow:0 18px 50px -28px #0b153066}
+.kartya .kep{position:relative;aspect-ratio:16/10;overflow:hidden;background:#ddd}
+.kartya .kep img{width:100%;height:100%;object-fit:cover}
+.kartya .tart{padding:22px 24px 26px}
+.kartya h3{font-size:22px}
+.kartya p{margin-top:8px;color:var(--halk)}
+.kartya .cimke{display:inline-block;margin-bottom:10px;font:750 12.5px/1 Mona,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:99px}
+.cimke.hideg{background:#e3f0ff;color:#1b57a3}
+.cimke.meleg{background:#ffe9d6;color:#a94a0b}
+.mf{position:absolute;left:12px;bottom:12px;font:700 11.5px/1 Mona,sans-serif;letter-spacing:.06em;color:#fff;background:#0b1530b3;padding:6px 9px;border-radius:99px}
+.harom{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
+.tamogatas{background:var(--ej);color:#fff}
+.tamogatas .jel{color:var(--meleg)}
+.tam-rács{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);align-items:center}
+.tamogatas .bev{color:#cdd8ee}
+.tamogatas .pont{margin-top:22px;display:grid;gap:12px}
+.tamogatas .pont li{list-style:none;position:relative;padding-left:30px}
+.tamogatas .pont li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:14px;border-radius:50%;background:var(--meleg)}
+.tamogatas .forras{margin-top:20px;font-size:14px;color:#aebbd6}
+.tamogatas .kepdoboz{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:#222}
+.tamogatas .kepdoboz img{width:100%;height:100%;object-fit:cover}
+.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+.edu div{background:var(--feher);border-radius:18px;padding:22px 22px 24px;box-shadow:0 14px 40px -30px #0b153066}
+.edu b{font-weight:750}
+.ker{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,64px);align-items:start}
+.hely{color:#a94a0b;background:#fff0e0;border-radius:6px;padding:0 6px}
+form{display:grid;gap:14px;background:var(--feher);padding:clamp(20px,3vw,32px);border-radius:22px;box-shadow:0 18px 50px -28px #0b153066}
+label{display:grid;gap:6px;font-weight:650;font-size:15px}
+input,select,textarea{font:400 17px/1.3 Mona,system-ui,sans-serif;padding:13px 14px;border:1.5px solid #cfd6e4;border-radius:12px;background:#fbfcfe;color:var(--tinta);width:100%}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid #ffb27a55;border-color:var(--narancs)}
+.pipa{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.pipa input{width:22px;height:22px;margin-top:2px;flex:none}
+.apro{font-size:14px;color:var(--halk)}
+.hiba{color:#b3261e;font-size:14px}
+.nagyhivas{margin-top:20px}
+.fotocim{font-size:13px;color:var(--halk);margin-top:10px}
+footer{background:var(--ej);color:#c9d6ee;padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));font-size:14.5px}
+footer .be{display:grid;gap:8px}
+footer b{color:#fff;font-size:18px}
+footer a{color:#fff}
+.savo{display:none}
+.uzenet{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:60;background:var(--ej);color:#fff;padding:14px 20px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:min(420px,92vw);font-size:15px}
+.uzenet.latszik{opacity:1;transform:translate(-50%,0)}
+.csak-csendes{display:none}
+
+@media (max-width:980px){
+  .ketto,.harom,.edu,.tam-rács,.ker{grid-template-columns:1fr}
+  nav{display:none;position:absolute;left:0;right:0;top:var(--fej);flex-direction:column;gap:0;margin:0;padding:6px max(18px,3.2vw) 14px;background:var(--ej)}
+  nav.nyitva{display:flex}
+  nav a{padding:14px 0;border-bottom:1px solid #ffffff22;font-size:17px}
+  .menugomb{display:flex;margin-left:auto}
+  header .gomb{margin-left:0}
+}
+@media (max-width:760px),(max-aspect-ratio:4/5){
+  :root{--fej:60px}
+  #film{height:calc(var(--H) * 6.6)}
+  header .gomb{display:none}
+  .minta{top:calc(var(--fej)/2 - 11px);right:112px;opacity:.9}
+  .szoveg{width:auto;right:max(20px,env(safe-area-inset-right,0px));left:max(20px,env(safe-area-inset-left,0px));top:calc(var(--fej) + 10px)}
+  .szoveg h1{font-size:clamp(27px,7.4vw,34px);min-height:2.24em}
+  .szoveg .al{margin-top:10px;font-size:15.5px}
+  .kapcs{margin-top:14px}
+  .kapcs button{padding:11px 20px;min-width:104px;font-size:15.5px}
+  .fed{background:linear-gradient(#08122de0 0,#08122db0 22%,#08122d00 42%),linear-gradient(0deg,#08122dcc 0,#08122d00 30%)}
+  .also{flex-wrap:wrap;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(82px + env(safe-area-inset-bottom,0px));gap:10px}
+  .homerseklet{padding:9px 14px;min-width:0}
+  .homerseklet b{font-size:26px}
+  .felirat{flex:1 1 180px;min-width:0}
+  .felirat{background:#08122d99;padding:6px 10px;border-radius:10px;align-items:center}
+  .felirat p{font-size:14.5px}
+  .jelmagy{flex:1 1 100%;order:3;gap:4px}
+  .jelmagy i{min-width:0;height:10px}
+  .gorgess{display:none}
+  .savo{display:grid;grid-template-columns:1fr 1.35fr;gap:8px;position:fixed;inset:auto 0 0;z-index:44;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#0b1530f5}
+  .savo .gomb{min-height:48px;color:#fff}
+  .savo .gomb.tele{color:#1d0a02}
+  footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #film{height:var(--H)}
+  .csop,.csop.aktiv,.vilag{transition:none}
+  .aramlas .f,.aramlas .d{animation:none}
+  .csak-csendes{display:block}
+}
+</style>
+</head>
+<body>
+<header id="fejlec">
+  <a class="logo" href="#top" aria-label="Cégneved, kezdőlap"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#fff"/><path d="M16 5v22M6.5 10.5l19 11M6.5 21.5l19-11" stroke="#2e7bd6" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="16" r="4.6" fill="#ff8a3c"/></svg>Cégneved</a>
+  <nav aria-label="Menü" id="fomenu"><a href="#ketto">Hűt és fűt</a><a href="#szolgaltatas">Amit csinálunk</a><a href="#tamogatas">Támogatás</a><a href="#kapcsolat">Kapcsolat</a></nav>
+  <button type="button" class="menugomb" id="menugomb" aria-expanded="false" aria-controls="fomenu">Menü</button>
+  <a class="gomb tele" href="#kapcsolat">Felmérést kérek</a>
+</header>
+
+<main id="top">
+  <section id="film" aria-label="Egy szoba nyáron és télen, klímával">
+    <div class="szin" id="szin">
+      <div class="vilag" id="vilag" aria-hidden="true">
+        <div class="csop nyar aktiv" id="cs-nyar">
+          <img class="elotte" alt="" decoding="async">
+          <img class="utana" alt="" decoding="async">
+          <img class="hok" alt="" decoding="async">
+          <svg class="aramlas" viewBox="0 0 700 520" width="700" height="520" aria-hidden="true"><defs><linearGradient id="ak0" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="400"><stop offset="0" stop-color="currentColor" stop-opacity=".95"/><stop offset=".55" stop-color="currentColor" stop-opacity=".4"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path class="s" d="M180 0C180 120 -15 150 -15 400" stroke="url(#ak0)"/><path class="d d0" d="M180 0C180 120 -15 150 -15 400" stroke="url(#ak0)"/><path class="s" d="M220 0C220 120 90 150 90 400" stroke="url(#ak0)"/><path class="d d1" d="M220 0C220 120 90 150 90 400" stroke="url(#ak0)"/><path class="s" d="M260 0C260 120 195 150 195 400" stroke="url(#ak0)"/><path class="d d2" d="M260 0C260 120 195 150 195 400" stroke="url(#ak0)"/><path class="s" d="M300 0C300 120 300 150 300 400" stroke="url(#ak0)"/><path class="d d0" d="M300 0C300 120 300 150 300 400" stroke="url(#ak0)"/><path class="s" d="M340 0C340 120 405 150 405 400" stroke="url(#ak0)"/><path class="d d1" d="M340 0C340 120 405 150 405 400" stroke="url(#ak0)"/><path class="s" d="M380 0C380 120 510 150 510 400" stroke="url(#ak0)"/><path class="d d2" d="M380 0C380 120 510 150 510 400" stroke="url(#ak0)"/><path class="s" d="M420 0C420 120 615 150 615 400" stroke="url(#ak0)"/><path class="d d0" d="M420 0C420 120 615 150 615 400" stroke="url(#ak0)"/></svg>
+          <div class="gyuru"></div>
+        </div>
+        <div class="csop tel" id="cs-tel">
+          <img class="elotte" alt="" decoding="async">
+          <img class="utana" alt="" decoding="async">
+          <img class="hok" alt="" decoding="async">
+          <svg class="aramlas" viewBox="0 0 700 520" width="700" height="520" aria-hidden="true"><defs><linearGradient id="ak1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="400"><stop offset="0" stop-color="currentColor" stop-opacity=".95"/><stop offset=".55" stop-color="currentColor" stop-opacity=".4"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path class="s" d="M180 0C180 120 -15 150 -15 400" stroke="url(#ak1)"/><path class="d d0" d="M180 0C180 120 -15 150 -15 400" stroke="url(#ak1)"/><path class="s" d="M220 0C220 120 90 150 90 400" stroke="url(#ak1)"/><path class="d d1" d="M220 0C220 120 90 150 90 400" stroke="url(#ak1)"/><path class="s" d="M260 0C260 120 195 150 195 400" stroke="url(#ak1)"/><path class="d d2" d="M260 0C260 120 195 150 195 400" stroke="url(#ak1)"/><path class="s" d="M300 0C300 120 300 150 300 400" stroke="url(#ak1)"/><path class="d d0" d="M300 0C300 120 300 150 300 400" stroke="url(#ak1)"/><path class="s" d="M340 0C340 120 405 150 405 400" stroke="url(#ak1)"/><path class="d d1" d="M340 0C340 120 405 150 405 400" stroke="url(#ak1)"/><path class="s" d="M380 0C380 120 510 150 510 400" stroke="url(#ak1)"/><path class="d d2" d="M380 0C380 120 510 150 510 400" stroke="url(#ak1)"/><path class="s" d="M420 0C420 120 615 150 615 400" stroke="url(#ak1)"/><path class="d d0" d="M420 0C420 120 615 150 615 400" stroke="url(#ak1)"/></svg>
+          <div class="gyuru"></div>
+        </div>
+      </div>
+      <div class="fed"></div>
+      <div class="szoveg">
+        <h1 id="cim"><span class="aktiv" data-m="nyar">Hűvös szoba<br>a hőségben.</span><span data-m="tel">Meleg szoba<br>a fagyban.</span></h1>
+        <p class="al">A klíma nem csak hűt: télen fűt is. Ugyanaz a gép, egész évben.</p>
+        <div class="kapcs" role="group" aria-label="Évszak">
+          <button type="button" data-m="nyar" aria-pressed="true"><i></i>Hűtés</button>
+          <button type="button" data-m="tel" aria-pressed="false"><i></i>Fűtés</button>
+        </div>
+      </div>
+      <div class="also">
+        <div class="homerseklet" aria-live="off"><b id="fok">31°</b><small>a szoba (szemléltető)</small></div>
+        <div class="felirat" id="felirat">
+          <p class="aktiv" data-l="0"></p><p data-l="1"></p><p data-l="2"></p>
+        </div>
+        <div class="jelmagy" id="jelmagy"><i></i><div><em>hidegebb</em><em>melegebb</em></div><span>Szemléltető hőkép, nem mérés</span></div>
+      </div>
+      <div class="gorgess" id="gorgess">Görgess ↓</div>
+    </div>
+  </section>
+
+  <section class="resz" id="ketto">
+    <div class="be">
+      <p class="jel">Egy gép, két évszak</p>
+      <h2>Nyáron kihozza a hőt a szobából, télen beviszi.</h2>
+      <p class="bev">Ugyanaz a készülék dolgozik mindkét irányba. Hogy a ti lakásotokban melyik szobának mi kell, azt a felmérésen nézzük meg.</p>
+      <div class="ketto">
+        <figure class="kartya"><div class="kep"><img id="k-nyar" alt="Hálószoba nyáron, a falra szerelt klíma kékes, hűvös fényben" loading="lazy" decoding="async"><span class="mf">Szemléltető kép</span></div>
+          <figcaption class="tart"><span class="cimke hideg">Nyár · hűtés</span><h3>A szoba hűl, a hőség kint marad.</h3><p>A légáram a plafon mentén és lefelé szétterül, a szoba egyenletesebben hűl.</p></figcaption></figure>
+        <figure class="kartya"><div class="kep"><img id="k-tel" alt="Hálószoba télen, a falra szerelt klíma meleg fényben" loading="lazy" decoding="async"><span class="mf">Szemléltető kép</span></div>
+          <figcaption class="tart"><span class="cimke meleg">Tél · fűtés</span><h3>Kint fagy, bent meleg van.</h3><p>A klíma meleg levegőt fúj a szobába, a fűtési időszakban is.</p></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <figure class="resz csak-csendes" style="padding-top:0"><div class="be"><div class="kartya"><div class="kep"><img id="k-hok" alt="Szemléltető hőkép a szobáról" decoding="async"><span class="mf">Szemléltető hőkép</span></div><div class="tart"><h3>Hőkép (szemléltető)</h3><p>A színek illusztrációk, nem mérés: kék a hidegebb, narancs a melegebb rész.</p></div></div></div></figure>
+  <section class="resz" id="szolgaltatas" style="padding-top:0">
+    <div class="be">
+      <p class="jel">Amit csinálunk</p>
+      <h2>Ajánlás, telepítés, karbantartás.</h2>
+      <div class="harom">
+        <article class="kartya"><div class="kep"><img src="kepek/belteri-klima.webp" alt="Falra szerelt beltéri klímaegység fehér falon" loading="lazy" decoding="async"><span class="mf">Mintafotó</span></div><div class="tart"><h3>Ajánlás</h3><p>Megnézzük a szobát, és megmondjuk, milyen gép kell hozzá, hűtésre és fűtésre.</p></div></article>
+        <article class="kartya"><div class="kep"><img src="kepek/kulteri-split-egyseg.webp" alt="Kültéri klímaegység a ház falán" loading="lazy" decoding="async"><span class="mf">Mintafotó</span></div><div class="tart"><h3>Telepítés</h3><p>Beszereljük a beltéri és a kültéri egységet, egyeztetett időpontban.</p></div></article>
+        <article class="kartya"><div class="kep"><img src="kepek/szerelo-karbantartas.webp" alt="Szerelő műszerrel ellenőriz egy klímaberendezést" loading="lazy" decoding="async"><span class="mf">Mintafotó</span></div><div class="tart"><h3>Karbantartás</h3><p>Tisztítjuk és ellenőrizzük a gépet, hogy hűtéskor és fűtéskor is jól működjön.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="resz tamogatas" id="tamogatas">
+    <div class="be tam-rács">
+      <div>
+        <p class="jel">Wekerle+</p>
+        <h2>A hatékony split klíma és a hőszivattyú a fűtéskorszerűsítés része lehet.</h2>
+        <p class="bev">A hivatalos Wekerle+ oldal szerint (2026. december 2-i állapot) a felújítás részeként hatékony split klíma és hőszivattyú is elszámolható; feltétel a legalább <span class="nb">30% energiamegtakarítás</span>, tanúsítvánnyal előtte és utána. Indulás: 2027. február. Megnézzük, a te házadra jöhet-e szóba.</p>
+        <ul class="pont">
+          <li>Fűtéskorszerűsítés részeként számít, nem önálló beruházásként.</li>
+          <li>Tanúsítvány kell a felújítás előtt és után.</li>
+          <li>Hogy nálad szóba jöhet-e, a felmérésen nézzük meg.</li>
+        </ul>
+        <p class="forras">Forrás: <a href="https://wekerle.kormany.hu/" target="_blank" rel="noopener">wekerle.kormany.hu</a></p>
+      </div>
+      <div class="kepdoboz"><img src="kepek/radiator-termosztat.webp" alt="Radiátor termosztátfejjel" loading="lazy" decoding="async"><span class="mf">Mintafotó</span></div>
+    </div>
+  </section>
+
+  <section class="resz" id="kapcsolat">
+    <div class="be">
+      <p class="jel">Mielőtt felmérést kérsz</p>
+      <h2>Három dolog, ami gyorsítja a felmérést.</h2>
+      <div class="edu">
+        <div><b>Melyik szobába?</b> Mondd el, melyik szobába szeretnél klímát, és hűtésre, fűtésre vagy mindkettőre.</div>
+        <div><b>Az ár</b> attól függ, mekkora a szoba, milyen gép kell, és hová kerül a kültéri egység. Ezért számot a felmérés előtt nem mondunk.</div>
+        <div><b>A felmérésre</b> gondold át, hová kerülhet a kültéri egység, és ha van, készítsd ki az alaprajzot.</div>
+      </div>
+    </div>
+    <div class="be ker" style="margin-top:56px">
+      <div>
+        <p class="jel">Kapcsolat</p>
+        <h2>Kérj felmérést.</h2>
+        <p class="bev">Hívj, vagy hagyd itt a számod, és visszahívunk. Hétfő–péntek 8–17.</p>
+        <button class="gomb tele nagyhivas" type="button" data-hivas>+36 1 000 0000</button>
+      </div>
+      <form id="urlap" novalidate>
+        <label>Neved<input name="nev" autocomplete="off"></label>
+        <label>Telefonszámod<input name="telefon" inputmode="tel" autocomplete="off" aria-describedby="hibaTel"></label>
+        <p class="hiba" id="hibaTel" role="alert" hidden>Írd be a telefonszámod, hogy vissza tudjunk hívni.</p>
+        <label>Település<input name="telepules" autocomplete="off"></label>
+        <label>Mi érdekel?<select name="mi"><option>Klíma hűtésre és fűtésre</option><option>Klíma csak hűtésre</option><option>Karbantartás</option><option>Wekerle+</option><option>Egyéb</option></select></label>
+        <label>Üzenet (nem kötelező)<textarea name="uzenet" placeholder="Pár szó a szobáról, ha szeretnéd."></textarea></label>
+        <label class="pipa"><input type="checkbox" name="adat"><span>Elolvastam az adatkezelési tájékoztatót.</span></label>
+        <button class="gomb tele" type="submit">Kérem a visszahívást</button>
+        <p class="apro">A visszahívás-kérés még nem megrendelés.</p>
+      </form>
+    </div>
+  </section>
+
+
+  <footer>
+    <div class="be">
+      <b>Cégneved</b>
+      <span>1000 Budapest, Minta utca 1. · Adószám: 00000000-0-00 · Cg. 00-00-000000 · info@cegneved.hu · Adatkezelési tájékoztató</span>
+      <span>Mintaoldal: a&nbsp;cég és&nbsp;az adatai kitaláltak. Fotók: Pexels. A szobás képek és a hőkép saját 3D‑szemléltetések, a hőszínek nem mérések.</span>
+      <span class="kesz">Készítette: Klima Zsolt · <a href="https://onlinekatapultstudio.hu" target="_blank" rel="noopener">onlinekatapultstudio.hu</a></span>
+    </div>
+  </footer>
+</main>
+
+<div id="svhMero" aria-hidden="true" style="position:fixed;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none"></div>
+<div class="savo"><button class="gomb ures" type="button" data-hivas>Hívás</button><a class="gomb tele" href="#kapcsolat">Felmérést kérek</a></div>
+<div class="minta">MINTA</div>
+<div class="uzenet" id="uzenet" role="status"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const csendes=matchMedia('(prefers-reduced-motion: reduce)'), allo=matchMedia('(max-width:760px),(max-aspect-ratio:4/5)');
+const szor=(a,b,x)=>Math.max(a,Math.min(b,x));
+const sima=(a,b,x)=>{const t=szor(0,1,(x-a)/(b-a));return t*t*(3-2*t)};
+const lerp=(a,b,u)=>a+(b-a)*u;
+
+/* egybetűs és rövid szavak után nem törhet a sor (árva névelő ellen) */
+(()=>{const re=/(?<![^\s(„])(a|A|az|Az|és|És|is|se|s|Ez|ez|egy)\s+(?=\S)/g;
+  const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,textarea,option')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const l=[];while(tw.nextNode())l.push(tw.currentNode);
+  l.forEach(n=>{const t=n.textContent.replace(re,'$1 ');if(t!==n.textContent)n.textContent=t});})();
+
+/* ---------- a szoba jelenet ---------- */
+const szin=$('#szin'), vilag=$('#vilag'), film=$('#film'), svhMero=$('#svhMero'), fejlec=$('#fejlec');
+/* a rögzített fejléc VALÓS alja (safe-area-val, törés után is) → CSS-változó a horgony-ugráshoz; átméretezés, elforgatás, betűtöltés után is */
+function fejMeres(){document.documentElement.style.setProperty('--fejlec-mag',Math.ceil(fejlec.getBoundingClientRect().bottom)+'px')}
+fejMeres(); addEventListener('resize',fejMeres); addEventListener('orientationchange',fejMeres); addEventListener('load',fejMeres); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fejMeres);
+if(window.ResizeObserver)new ResizeObserver(fejMeres).observe(fejlec);
+const MOD={nyar:{csop:$('#cs-nyar'),ut:'nyar',fok:[31,24],cim:'nyar'},tel:{csop:$('#cs-tel'),ut:'tel',fok:[12,22],cim:'tel'}};
+/* a klíma helye a renderen (törtként): lat = 1800×912, allo = 804×1748 */
+const GEOM={lat:{w:1800,h:912,ax:.5478,ay:.3267,lx:.5427,ly:.3588,fx:.52,fy:.36,res:[887.5,332.1,1078.3,317.1]},allo:{w:804,h:1748,ax:.5211,ay:.4014,lx:.5133,ly:.4218,fx:.5,fy:.42,res:[289.1,741.2,546.5,730.4]}};
+/* res = a kifúvó rés alsó éle a renderen: bal x,y – jobb x,y (forras/res-meres.mjs) */
+const FELIRAT={
+  nyar:['Bekapcsolod. A klíma körül hűlni kezd a levegő.','A hűvös levegő szétterül a szobában.','Hőkép: kék a hidegebb, narancs a melegebb rész.'],
+  tel:['Bekapcsolod. A klíma meleg levegőt fúj a szobába.','A meleg lassan kitölti a teret.','Hőkép: narancs a melegebb, kék a hidegebb rész.']
+};
+let uFok='',uJm=-1,uGo=-1;
+let mod=[10,11,0,1,2].includes(new Date().getMonth())?'tel':'nyar', G=GEOM.lat, A=false, W=0, H=0, S=1, kesz=false, folyamat=0, piszkos=true, ps=0, tIdo=0, bel=false;
+/* nagy (retina) vagy -kicsi fájl: attól függ, hány képpont jut egy render-képpontra */
+const nagy=()=>S*(window.devicePixelRatio||1)>1.1;
+const kepNev=(m,r,a,k)=>`kepek/szoba/${m}-${r}-${a?'allo':'lat'}${k?'-kicsi':''}.webp`;
+const betoltve={}, alkalmazott={};
+function betolt(m){const a=allo.matches, n=nagy(), k=m+(a?'A':'L')+(n?'n':'k'); if(alkalmazott[m]===k)return betoltve[k]; alkalmazott[m]=k;
+  const cs=MOD[m].csop;
+  betoltve[k]=Promise.all(['elotte','utana','hok'].map(r=>{const im=cs.querySelector('.'+r); im.width=a?804:1800; im.height=a?1748:912; im.src=kepNev(MOD[m].ut,r,a,!n); return im.decode?im.decode().catch(()=>{}):Promise.resolve()}));
+  return betoltve[k]}
+/* a pontsorok a rés alsó élén, a rés szélességén belül indulnak (a két végén 6% ráhagyással), onnan nyílnak szét */
+function aramlasUt(as){
+  const [x0,y0,x1,y1]=G.res, k=A?.62:1, mx=(x0+x1)/2, my=(y0+y1)/2;
+  const utak=as.querySelectorAll('path');
+  for(let i=0;i<7;i++){
+    const u=.06+.88*i/6, x=300+(x0+(x1-x0)*u-mx)/k, y=(y0+(y1-y0)*u-1-my)/k, xv=300+(i-3)*105;
+    const d=`M${x.toFixed(1)} ${y.toFixed(1)}C${x.toFixed(1)} ${(y+120).toFixed(1)} ${xv} 150 ${xv} 400`;
+    utak[2*i].setAttribute('d',d); utak[2*i+1].setAttribute('d',d);
+  }
+  as.style.left=(mx-300)+'px'; as.style.top=my+'px';
+  as.style.transformOrigin='300px 0'; as.style.transform=`scale(${k})`;
+}
+function meret(){
+  A=allo.matches; G=A?GEOM.allo:GEOM.lat;
+  W=szin.clientWidth; H=Math.min(szin.clientHeight, svhMero.offsetHeight||1e9);
+  document.documentElement.style.setProperty('--H', (svhMero.offsetHeight||innerHeight)+'px');
+  S=Math.max(W/G.w, H/G.h);
+  const tx=(W-G.w*S)*(A?.5:.5), ty=-(G.h*S-H)*(A?.15:.34);
+  vilag.style.width=G.w+'px'; vilag.style.height=G.h+'px';
+  vilag.style.transform=`translate3d(${tx}px,${ty}px,0) scale(${S})`;
+  const ax=G.ax*G.w, ay=G.ay*G.h;
+  vilag.style.setProperty('--ax',ax+'px'); vilag.style.setProperty('--ay',ay+'px');
+  /* a körnek a legtávolabbi sarokig kell nőnie (a látható részen belül) */
+  const ox=-tx/S, oy=-ty/S, vw=W/S, vh=H/S;
+  Rmax=Math.max(...[[ox,oy],[ox+vw,oy],[ox,oy+vh],[ox+vw,oy+vh]].map(([x,y])=>Math.hypot(x-ax,y-ay)))*1.04;
+  Object.values(MOD).forEach(M=>{
+    const g=M.csop.querySelector('.gyuru'), as=M.csop.querySelector('.aramlas');
+    g.style.cssText=`left:${ax-Rmax}px;top:${ay-Rmax}px;width:${2*Rmax}px;height:${2*Rmax}px`;
+    aramlasUt(as);
+  });
+  piszkos=true;
+}
+let Rmax=1000;
+const E={fok:$('#fok'), cim:$$('#cim span'), fel:$$('#felirat p'), jm:$('#jelmagy'), gorg:$('#gorgess')};
+let utolsoFelirat=-1;
+function rajz(ido){
+  piszkos=false;
+  const top=film.getBoundingClientRect().top, ut=Math.max(1,film.offsetHeight-szin.clientHeight);
+  const cel=csendes.matches?.5:szor(0,1,-top/ut);
+  /* simított haladás: a rajz a görgetést kb. 0,35 s alatt követi, így a gyors lendület sem „suhan el” */
+  const dt=(tIdo&&ido-tIdo<60)?ido-tIdo:16; tIdo=ido||0; if(!bel){ps=cel;bel=true}
+  ps=csendes.matches?cel:ps+(cel-ps)*(1-Math.exp(-dt/130));
+  if(Math.abs(cel-ps)<.0004)ps=cel; else piszkos=true;
+  const p=ps;
+  folyamat=p;
+  const rev=sima(.07,.44,p), hok=sima(.60,.80,p), kor=szor(0,1,(p-.05)/.12)*(1-sima(.40,.46,p));
+  const M=MOD[mod], cs=M.csop, ut_=cs.querySelector('.utana'), gy=cs.querySelector('.gyuru'), as=cs.querySelector('.aramlas'), hk=cs.querySelector('.hok');
+  const r=rev*Rmax, puha=Math.max(40,Rmax*.07);
+  ut_.style.setProperty('--r0',Math.max(0,r-puha).toFixed(1)+'px'); ut_.style.setProperty('--r1',(r+puha*.4).toFixed(1)+'px');
+  gy.style.opacity=(kor*.85).toFixed(3); gy.style.transform=`scale(${Math.max(.0001,r/Rmax).toFixed(4)})`;
+  as.style.opacity=(sima(.07,.16,p)*(1-sima(.56,.68,p))).toFixed(3);
+  hk.style.opacity=(hok*.9).toFixed(3);
+  const f=M.fok, fk=Math.round(lerp(f[0],f[1],rev))+'°'; if(fk!==uFok){uFok=fk;E.fok.textContent=fk}
+  const jmV=hok>.6?1:0, goV=p<.03?.8:0; if(jmV!==uJm){uJm=jmV;E.jm.style.opacity=jmV} if(goV!==uGo){uGo=goV;E.gorg.style.opacity=goV}
+  const l=p<.07?0:(p<.58?(p<.30?0:1):2), li=p<.06?0:(p<.34?0:(p<.58?1:2));
+  if(li!==utolsoFelirat){utolsoFelirat=li;E.fel.forEach((e,i)=>e.classList.toggle('aktiv',i===li))}
+  fejlec.classList.toggle('tomor',scrollY>20);
+}
+function felirat(){E.fel.forEach((e,i)=>e.textContent=FELIRAT[mod][i].replace(/(^|\s)(a|az|és)\s+/gi,'$1$2\u00a0')); utolsoFelirat=-1}
+async function valt(m){
+  if(m===mod)return;
+  await betolt(m);
+  mod=m; felirat(); $('#k-hok').src=kepNev(m,'hok',false,true);
+  Object.entries(MOD).forEach(([k,M])=>M.csop.classList.toggle('aktiv',k===m));
+  E.cim.forEach(s=>s.classList.toggle('aktiv',s.dataset.m===m));
+  $$('.kapcs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+  piszkos=true;
+}
+$$('.kapcs button').forEach(b=>b.addEventListener('click',()=>valt(b.dataset.m)));
+addEventListener('scroll',()=>{piszkos=true},{passive:true});
+let elozoA=allo.matches;
+allo.addEventListener('change',async()=>{if(elozoA===allo.matches)return; elozoA=allo.matches; kesz=false; await betolt(mod); meret(); kesz=true; piszkos=true; betolt(mod==='nyar'?'tel':'nyar')});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{meret();},120)});
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(meret,120)});
+(function ciklus(t){if(piszkos&&kesz)rajz(t); requestAnimationFrame(ciklus)})();
+Object.entries(MOD).forEach(([k,M])=>M.csop.classList.toggle('aktiv',k===mod));
+E.cim.forEach(s=>s.classList.toggle('aktiv',s.dataset.m===mod));
+$$('.kapcs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mod));
+felirat();
+meret();
+betolt(mod).then(()=>{kesz=true;piszkos=true;vilag.classList.add('kesz'); (window.requestIdleCallback?f=>requestIdleCallback(f,{timeout:2500}):f=>setTimeout(f,300))(()=>{betolt(mod==='nyar'?'tel':'nyar')});
+  /* a „Hűt és fűt” kártyák képei az „utána” állapotok kicsinyített másai */
+  $('#k-nyar').src=kepNev('nyar','utana',false,true); $('#k-tel').src=kepNev('tel','utana',false,true); $('#k-hok').src=kepNev(mod,'hok',false,true);});
+
+const mg=$('#menugomb'), fm=$('#fomenu');
+mg.addEventListener('click',()=>{const n=fm.classList.toggle('nyitva');mg.setAttribute('aria-expanded',n)});
+fm.addEventListener('click',e=>{if(e.target.tagName==='A'){fm.classList.remove('nyitva');mg.setAttribute('aria-expanded',false)}});
+/* ---------- űrlap és hívás (minta: nem küld adatot) ---------- */
+const uzenet=$('#uzenet'); let ut2;
+const szol=t=>{uzenet.textContent=t;uzenet.classList.add('latszik');clearTimeout(ut2);ut2=setTimeout(()=>uzenet.classList.remove('latszik'),3800)};
+$$('[data-hivas]').forEach(b=>b.addEventListener('click',()=>szol('Mintaoldal: itt hívás indulna a +36 1 000 0000 számra.')));
+$('#urlap').addEventListener('submit',e=>{e.preventDefault();const t=e.target.telefon.value.trim(),h=$('#hibaTel');
+  if(!t){h.hidden=false;e.target.telefon.focus();return} h.hidden=true; szol('Mintaoldal: az űrlap nem küld adatot.')});
+})();
+</script>
+</body>
+</html>
