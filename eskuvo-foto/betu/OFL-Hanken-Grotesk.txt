@@ -1,0 +1,5 @@
+Hanken Grotesk
+Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)
+Licenc: SIL Open Font License, Version 1.1
+A licenc teljes szövege: https://openfontlicense.org/open-font-license-official-text/
+(Ugyanez a licenc, mint az OFL-Archivo.txt-ben.)

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="format-detection" content="telephone=no,email=no,address=no,date=no">
+<title>Mintaszigetelő Kft. – Homlokzatszigetelés, felújítás és állványozás Mintavárosban (minta)</title>
+<meta name="description" content="Homlokzatszigetelés, homlokzatfelújítás és állványozás egy cégtől. Ingyenes tanácsadás és felmérés.">
+<style>
+@font-face{font-family:'Public Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/publicsans-400.ttf) format('truetype')}
+@font-face{font-family:'Public Sans';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/publicsans-500.ttf) format('truetype')}
+@font-face{font-family:'Public Sans';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/publicsans-600.ttf) format('truetype')}
+@font-face{font-family:'Public Sans';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/publicsans-700.ttf) format('truetype')}
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/sourceserif4-500.ttf) format('truetype')}
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/sourceserif4-600.ttf) format('truetype')}
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/sourceserif4-700.ttf) format('truetype')}
+:root{--ink:#101e2a;--ink2:#182c3c;--ink3:#23394b;--stone:#eceeee;--paper:#f6f7f7;--line:#d3d8db;--text:#2b3946;--muted:#4b5a66;--och:#d6a43d;--och-d:#7a5710;--hh:68px;--pad:96px;--wrap:1240px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font:400 17px/1.6 'Public Sans',system-ui,sans-serif;color:var(--text);background:#fff}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:var(--ink);padding:10px 16px;z-index:100}
+.skip:focus{left:8px;top:8px}
+h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;font-weight:600;color:var(--ink);margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+:focus-visible{outline:3px solid var(--och);outline-offset:3px}
+
+/* felső sáv + fejléc */
+.top{background:var(--ink);color:#cfd8de;font-size:14.5px}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:38px;gap:24px}
+.top a{text-decoration:none;font-weight:600;color:#fff}
+.top .r{display:flex;gap:28px;align-items:center}
+header.hd{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);height:var(--hh)}
+header.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:100%;gap:24px}
+.logo{display:flex;align-items:baseline;gap:8px;text-decoration:none;font-family:'Source Serif 4',serif;font-weight:700;font-size:23px;color:var(--ink);letter-spacing:-.005em;white-space:nowrap}
+.logo small{font:600 14px/1 'Public Sans',sans-serif;color:var(--muted);letter-spacing:.14em}
+nav.mn{display:flex;gap:30px}
+nav.mn a{text-decoration:none;font-weight:500;font-size:16px;color:var(--text);padding:6px 0;border-bottom:2px solid transparent}
+nav.mn a:hover{border-color:var(--och)}
+.hd-r{display:flex;align-items:center;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;font:600 16.5px/1 'Public Sans',sans-serif;text-decoration:none;border-radius:3px;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+.btn-o{background:var(--och);color:var(--ink);border-color:var(--och)}
+.btn-o:hover{background:#e3b552;border-color:#e3b552}
+.btn-l{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn-l:hover{border-color:#fff}
+.btn-d{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn-d:hover{background:var(--ink3);border-color:var(--ink3)}
+.hd .btn{min-height:44px;padding:0 20px;font-size:15.5px}
+.menu{display:none}
+
+/* nyitó */
+.hero{position:relative;height:clamp(470px,calc(100svh - 38px - var(--hh) - 126px),720px);background:var(--ink);overflow:hidden;color:#fff}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,30,42,.94) 0%,rgba(16,30,42,.86) 30%,rgba(16,30,42,.38) 58%,rgba(16,30,42,.04) 78%)}
+.hero-in{position:relative;height:100%;display:flex;align-items:center}
+.hero-txt{max-width:610px;padding:8px 0 44px}
+.eyebrow{font:700 14px/1.3 'Public Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--och-d);margin:0 0 14px}
+.hero .eyebrow{color:var(--och)}
+.hero h1{color:#fff;font-size:clamp(34px,3.9vw,56px);line-height:1.1;letter-spacing:-.012em}
+.hero .sub{margin-top:20px;font-size:19px;line-height:1.55;color:#dde4e9;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.minta{position:absolute;top:16px;right:20px;font:600 14px/1 'Public Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8);background:rgba(16,30,42,.55);padding:7px 10px;border-radius:3px}
+.rv{position:absolute;right:28px;bottom:26px;width:300px;padding:8px 15px 8px;background:rgba(14,28,40,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);border-radius:6px;color:#fff;font-size:14px;line-height:1.35}
+.rv{display:grid}
+.rv .sl{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s}
+.rv .sl.on{opacity:1;visibility:visible}
+.rv-h{display:flex;align-items:center;gap:8px;font-weight:600}
+.rv .nm{margin-left:auto}
+.rv .tg{font:600 14px/1.3 "Public Sans",sans-serif;color:#fff;background:rgba(255,255,255,.2);padding:0 7px;border-radius:3px}
+.rv .st{color:#f0bd44;letter-spacing:.04em;font-size:14px}
+.rv p{margin:2px 0 1px;color:#eef2f5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rv small{font-size:14px;color:#c4d0d8;display:block}
+
+/* számsor */
+.facts{background:#fff;border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{position:relative;padding:18px 24px 16px;border-left:1px solid var(--line)}
+.fact:first-child{border-left:0;padding-left:0}
+.fact .n{font:600 40px/1 'Source Serif 4',serif;color:var(--ink);letter-spacing:-.01em}
+.fact .n em{font-style:normal;font-size:.5em;color:var(--och-d);letter-spacing:0}
+.fact .n.stars{font:400 34px/1.18 "Public Sans",system-ui,sans-serif;color:#c28d1d;letter-spacing:.06em}
+.fact .mint{position:absolute;top:10px;right:14px;font:500 14px/1 "Public Sans",sans-serif;color:#667580;letter-spacing:.02em}
+.fact .l{margin-top:6px;font-size:14.5px;line-height:1.35;color:var(--muted)}
+
+/* szakaszok */
+section.sec{padding:var(--pad) 0;scroll-margin-top:calc(var(--hh) + 32px - var(--pad))}
+.sec.stone{background:var(--stone)}
+.sec.dark{background:var(--ink);color:#d5dde3}
+.sec.dark h2,.sec.dark h3{color:#fff}
+.sec.dark .eyebrow{color:var(--och)}
+.sec h2{font-size:clamp(28px,3.1vw,42px);line-height:1.15;letter-spacing:-.01em;max-width:21em}
+.lead{margin-top:16px;font-size:19px;line-height:1.55;max-width:38em;color:var(--text)}
+.sec-h{margin-bottom:44px}
+
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.svc figure{margin:0 0 22px}
+.svc img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.svc h3{font-size:25px;line-height:1.2;margin-bottom:10px}
+.svc p{color:var(--text)}
+.svc .num{font:700 14px/1 'Public Sans',sans-serif;letter-spacing:.14em;color:var(--och-d);margin-bottom:10px}
+.more{margin-top:64px;padding-top:34px;border-top:2px solid var(--ink)}
+.more h3{font-size:22px;margin-bottom:18px}
+.more ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}
+.more li{padding:13px 0;border-bottom:1px solid var(--line);font-weight:500;color:var(--ink)}
+
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.steps4 figure{margin:0;background:#fff;border:1px solid var(--line)}
+.steps4 img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.steps4 figcaption{padding:14px 16px 16px;font-weight:600;color:var(--ink);font-size:16px;line-height:1.35}
+.steps4 figcaption b{display:block;font:700 14px/1 'Public Sans',sans-serif;letter-spacing:.14em;color:var(--och-d);margin-bottom:8px}
+.note{margin-top:20px;font-size:15px;color:var(--muted);max-width:46em}
+
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.gal figure{margin:0}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.gal figcaption{padding:10px 0 0;font-size:15px;color:var(--muted);font-weight:500}
+
+.proc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.proc li{list-style:none;padding:26px 32px 4px 0}
+.proc li+li{padding-left:32px;border-left:1px solid var(--line)}
+.proc .no{font:600 40px/1 'Source Serif 4',serif;color:var(--och-d)}
+.proc h3{font-size:22px;margin:14px 0 8px}
+.proc ul{margin:0;padding:0}
+
+.about{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:72px;align-items:start}
+.about img{width:100%;height:auto}
+.about .nm{margin-top:12px;font-size:15px;color:#b6c3cd}
+.about p{margin-top:16px;font-size:18px;line-height:1.6;color:#d5dde3}
+.q{margin-top:40px;padding:28px 0 0;border-top:1px solid rgba(255,255,255,.22)}
+.q blockquote{margin:0;font:500 21px/1.5 'Source Serif 4',serif;color:#fff}
+.q cite{display:block;margin-top:16px;font:600 15px/1.4 'Public Sans',sans-serif;color:#fff;font-style:normal}
+.q .src{margin-top:4px;font-size:14.5px;color:#b6c3cd}
+
+.contact{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:64px;align-items:start}
+form.f{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+form.f .full{grid-column:1/-1}
+.f label{display:block;font-weight:600;font-size:15.5px;color:var(--ink);margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;font:400 17px/1.3 'Public Sans',sans-serif;color:var(--ink);background:#fff;border:1.5px solid #9aa7b0;border-radius:3px;padding:12px 14px;min-height:50px}
+.f textarea{min-height:120px;resize:vertical;line-height:1.5}
+.f input:focus,.f select:focus,.f textarea:focus{outline:3px solid var(--och);outline-offset:1px;border-color:var(--ink)}
+.f .fine{font-size:14.5px;color:var(--muted)}
+.f .ok{display:none;font-weight:600;color:var(--ink);padding:12px 14px;background:var(--stone);border-left:4px solid var(--och)}
+.card{background:var(--stone);padding:32px 34px}
+.card h3{font-size:22px;margin-bottom:18px}
+.card dl{margin:0}
+.card dt{font:700 14px/1 'Public Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--och-d);margin:20px 0 6px}
+.card dt:first-child{margin-top:0}
+.card dd{margin:0;font-size:18px;color:var(--ink);font-weight:500}
+.card a{color:var(--ink);text-decoration-color:var(--och);text-decoration-thickness:2px;text-underline-offset:4px}
+
+footer.ft{background:var(--ink);color:#b9c6cf;padding:44px 0 36px;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:32px;align-items:flex-start;flex-wrap:wrap}
+footer .logo{color:#fff}
+footer .logo small{color:#b9c6cf}
+footer .made a{color:#fff;text-decoration-color:var(--och)}
+footer p+p{margin-top:6px}
+
+/* tablet */
+@media(max-width:1040px){
+ nav.mn{display:none}
+ .menu{display:inline-flex;min-height:44px;align-items:center;padding:0 16px;font:600 15.5px/1 'Public Sans',sans-serif;background:#fff;border:2px solid var(--ink);border-radius:3px;color:var(--ink);cursor:pointer}
+ nav.mn.open{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:var(--hh);background:#fff;border-bottom:1px solid var(--line);padding:6px 32px 14px;box-shadow:0 12px 24px rgba(16,30,42,.12)}
+ nav.mn.open a{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
+ .svc{grid-template-columns:1fr 1fr}
+ .steps4{grid-template-columns:1fr 1fr}
+ .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .about{grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:44px}
+ .contact{grid-template-columns:1fr;gap:40px}
+}
+/* telefon */
+@media(max-width:760px){
+ :root{--hh:60px;--pad:60px}
+ body{font-size:16.5px}
+ .wrap{padding:0 20px}
+ .top{display:none}
+ .logo{font-size:20px}
+ .logo small{display:none}
+ .hd .btn{display:none}
+ nav.mn.open{padding:6px 20px 14px}
+ .hero{height:auto;display:flex;flex-direction:column}
+ .hero-img{position:static;height:30svh;min-height:180px;max-height:260px;order:0}
+ .hero-shade{display:none}
+ .hero-in{order:1;height:auto;display:block;padding-top:26px}
+ .hero-txt{padding:0 0 22px;max-width:none}
+ .hero .eyebrow{margin-bottom:10px}
+ .hero h1{font-size:34px}
+ .hero .sub{font-size:17px;margin-top:14px}
+ .cta{margin-top:22px;gap:10px}
+ .cta .btn{flex:1 1 100%}
+ .minta{top:10px;right:10px}
+ .rv{order:2;position:static;width:auto;margin:0 20px 22px}
+ .rv p{-webkit-line-clamp:1}
+ .facts .wrap{grid-template-columns:1fr 1fr}
+ .fact{padding:18px 14px 16px;border-left:0;border-top:1px solid var(--line)}
+ .fact:nth-child(-n+2){border-top:0}
+ .fact:nth-child(odd){padding-left:0;border-right:1px solid var(--line)}
+ .fact:nth-child(even){padding-left:16px}
+ .fact .n{font-size:34px}
+ .fact .l{font-size:14.5px}
+ .sec-h{margin-bottom:30px}
+ .lead{font-size:17.5px}
+ .svc{grid-template-columns:1fr;gap:34px}
+ .more{margin-top:44px}
+ .more ul{grid-template-columns:1fr}
+ .steps4{grid-template-columns:1fr 1fr;gap:10px}
+ .steps4 figcaption{padding:10px 12px 12px;font-size:15px}
+ .gal{gap:10px}
+ .proc{grid-template-columns:1fr}
+ .proc li,.proc li+li{padding:22px 0 8px;border-left:0}
+ .proc li+li{border-top:1px solid var(--line);margin-top:10px}
+ .about{grid-template-columns:1fr;gap:30px}
+ .about figure{max-width:300px}
+ .q blockquote{font-size:19px}
+ form.f{grid-template-columns:1fr}
+ .card{padding:26px 22px}
+ footer .wrap{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#tartalom">Ugrás a tartalomhoz</a>
+
+<div class="top"><div class="wrap">
+ <span>Ingyenes tanácsadás és felmérés</span>
+ <span class="r"><span>Hétfőtől péntekig 8–18, szombaton 10–14 óráig</span><a href="#ajanlat">+36 30 000 0000</a></span>
+</div></div>
+
+<header class="hd"><div class="wrap">
+ <a class="logo" href="#nyito" aria-label="Mintaszigetelő Kft., főoldal">Mintaszigetelő <small>KFT.</small></a>
+ <nav class="mn" id="mn" aria-label="Főmenü">
+  <a href="#szolgaltatasok">Szolgáltatások</a>
+  <a href="#munkak">Munkáink</a>
+  <a href="#kezdes">Így kezdődik</a>
+  <a href="#rolunk">A cégről</a>
+  <a href="#ajanlat">Kapcsolat</a>
+ </nav>
+ <div class="hd-r">
+  <a class="btn btn-d" href="#ajanlat">Felmérést kérek</a>
+  <button class="menu" id="menuGomb" type="button" aria-expanded="false" aria-controls="mn">Menü</button>
+ </div>
+</div></header>
+
+<main id="tartalom">
+<section class="hero" id="nyito" aria-labelledby="h1">
+ <img class="hero-img" src="img/hero.jpg" width="1800" height="1350" alt="Fehér vakolt családi ház barna tetővel és térköves úttal (mintafotó)" fetchpriority="high">
+ <div class="hero-shade"></div>
+ <span class="minta">Bemutató minta</span>
+ <div class="wrap hero-in"><div class="hero-txt">
+  <p class="eyebrow">Szigetelő vállalkozó · Mintaváros</p>
+  <h1 id="h1">Homlokzatok szigetelése és felújítása.</h1>
+  <p class="sub">Az állványozást is vállaljuk, így a szigetelés, a felújítás és az állvány egy cégtől jön. A tanácsadás és a felmérés ingyenes.</p>
+  <div class="cta">
+   <a class="btn btn-o" href="#ajanlat">Ingyenes felmérést kérek</a>
+   <a class="btn btn-l" href="#ajanlat">+36 30 000 0000</a>
+  </div>
+ </div></div>
+ <aside class="rv" id="rv" tabindex="0" aria-label="Google-értékelések"><figure class="sl on"><div class="rv-h"><span class="st" aria-hidden="true">★★★★★</span><span class="nm">Andrea K. · Google</span><span class="tg">Minta</span></div><p>„Pontosan jöttek, rendet hagytak, és szép lett a homlokzat.”</p><small>Mintaértékelés</small></figure><figure class="sl"><div class="rv-h"><span class="st" aria-hidden="true">★★★★★</span><span class="nm">Katalin · Google</span><span class="tg">Minta</span></div><p>„Korrekt volt a kapcsolattartás, és rendet hagytak maguk után.”</p><small>Mintaértékelés</small></figure><figure class="sl"><div class="rv-h"><span class="st" aria-hidden="true">★★★★★</span><span class="nm">Gábor · Google</span><span class="tg">Minta</span></div><p>„Pontosan elmondták, mire számítsunk. Elégedettek vagyunk.”</p><small>Mintaértékelés</small></figure><figure class="sl"><div class="rv-h"><span class="st" aria-hidden="true">★★★★★</span><span class="nm">Éva · Google</span><span class="tg">Minta</span></div><p>„Udvarias, hozzáértő munka. Szívesen ajánlom másoknak is.”</p><small>Mintaértékelés</small></figure><figure class="sl"><div class="rv-h"><span class="st" aria-hidden="true">★★★★★</span><span class="nm">Péter · Google</span><span class="tg">Minta</span></div><p>„Szép lett a munka, és minden a megbeszéltek szerint ment.”</p><small>Mintaértékelés</small></figure></aside>
+</section>
+
+<section class="facts" aria-label="A cégről számokban"><div class="wrap">
+ <div class="fact"><span class="mint">minta</span><div class="n"><span data-to="8">8</span> <em>év</em></div><div class="l">szakmai tapasztalat</div></div>
+ <div class="fact"><div class="n" data-to="12">12</div><div class="l">szakterület, a homlokzattól a földmunkáig</div></div>
+ <div class="fact"><div class="n" data-to="4">4</div><div class="l">szigetelőanyag-rendszer: EPS, XPS, üvegszál, ásványi gyapot</div></div>
+ <div class="fact"><div class="n stars" aria-hidden="true">★★★★★</div><div class="l">5 csillagos Google-értékelés</div></div>
+</div></section>
+
+<section class="sec" id="szolgaltatasok" aria-labelledby="h-sz"><div class="wrap">
+ <div class="sec-h">
+  <p class="eyebrow">Szolgáltatások</p>
+  <h2 id="h-sz">A homlokzat a fő szakmánk</h2>
+  <p class="lead">Szigetelés, felújítás és állványozás egy cégtől. A tanácsadás és a felmérés ingyenes.</p>
+ </div>
+ <div class="svc">
+  <article>
+   <figure><img src="img/sz-szigeteles.jpg" width="760" height="570" alt="Hosszú épület homlokzata állvánnyal, a falon szigetelés (mintafotó)"></figure>
+   <p class="num">01</p>
+   <h3>Homlokzat szigetelés</h3>
+   <p>Hő- és hangszigetelés EPS, XPS, üvegszál vagy ásványi gyapot rendszerrel. A megfelelő rendszert a felmérés alapján lehet kiválasztani.</p>
+  </article>
+  <article>
+   <figure><img src="img/sz-ujitas.jpg" width="760" height="570" alt="Krémszínű, klasszikus villa rendezett kerttel (mintafotó)"></figure>
+   <p class="num">02</p>
+   <h3>Homlokzat felújítás</h3>
+   <p>Meglévő, elöregedett homlokzat felújítása a javítástól az új felületig.</p>
+  </article>
+  <article>
+   <figure><img src="img/sz-allvany.jpg" width="760" height="570" alt="Munkások egy régi bérház homlokzatán, csőállványon (mintafotó)"></figure>
+   <p class="num">03</p>
+   <h3>Homlokzat állványozás</h3>
+   <p>Fali és csőállványok a homlokzati munkához.</p>
+  </article>
+ </div>
+ <div class="more">
+  <h3>Továbbá vállaljuk</h3>
+  <ul>
+   <li>Szobafestés, tapétázás</li><li>Gipszkarton szerelés</li><li>Ipari festés (gépi glettelés)</li>
+   <li>Tűzgátló festés</li><li>Gépi vakolás</li><li>Kőműves munkák</li>
+   <li>Gépi földmunka</li><li>Térkövezés</li><li>Bontás</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="sec stone" id="kiemelt" aria-labelledby="h-ki"><div class="wrap">
+ <div class="sec-h">
+  <p class="eyebrow">Kiemelt munka</p>
+  <h2 id="h-ki">Egy homlokzat lépésről lépésre</h2>
+ </div>
+ <div class="steps4">
+  <figure><img src="img/t1.jpg" width="640" height="480" alt="Málló, repedezett vakolat, alatta kilátszik a tégla (mintafotó)"><figcaption><b>01</b>Az eredeti állapot</figcaption></figure>
+  <figure><img src="img/t2.jpg" width="640" height="480" alt="Családi ház bővítése kis állvánnyal és építőanyaggal (mintafotó)"><figcaption><b>02</b>Állvány a falon</figcaption></figure>
+  <figure><img src="img/t3.jpg" width="640" height="480" alt="Rózsaszín hőszigetelő lapok a lábazaton, előtte homok (mintafotó)"><figcaption><b>03</b>Szigetelőlapok a falon</figcaption></figure>
+  <figure><img src="img/t4.jpg" width="640" height="480" alt="Fehér homlokzatú, többszintes lakóépület (mintafotó)"><figcaption><b>04</b>Kész homlokzat</figcaption></figure>
+ </div>
+ <p class="note">Mintafotók: a négy lépés négy különböző munkáról.</p>
+</div></section>
+
+<section class="sec" id="munkak" aria-labelledby="h-mu"><div class="wrap">
+ <div class="sec-h">
+  <p class="eyebrow">Munkáink</p>
+  <h2 id="h-mu">Kész és folyamatban lévő homlokzatok</h2>
+ </div>
+ <div class="gal">
+  <figure><img src="img/g-modern.jpg" width="760" height="570" alt="Sötétszürke vakolatú modern ház gyepes kerttel (mintafotó)"><figcaption>Kész homlokzat</figcaption></figure>
+  <figure><img src="img/g-haromszintes.jpg" width="760" height="570" alt="Két fehér-szürke modern ház garázzsal (mintafotó)"><figcaption>Kész homlokzat</figcaption></figure>
+  <figure><img src="img/g-nagy.jpg" width="760" height="570" alt="Krémszínű családi házak egy utcában (mintafotó)"><figcaption>Kész homlokzat</figcaption></figure>
+  <figure><img src="img/g-feher.jpg" width="760" height="570" alt="Fehér kúria kerttel és sövénnyel (mintafotó)"><figcaption>Kész homlokzat</figcaption></figure>
+  <figure><img src="img/g-tornac.jpg" width="760" height="570" alt="Krémszínű ház üvegezett terasszal (mintafotó)"><figcaption>Kész homlokzat</figcaption></figure>
+  <figure><img src="img/g-hosszu.jpg" width="760" height="570" alt="Fehér és piros homlokzatú régi házak, a falon futtatott fa (mintafotó)"><figcaption>Kész homlokzat</figcaption></figure>
+  <figure><img src="img/g-szines.jpg" width="760" height="570" alt="Barackszínű vakolt vidéki ház (mintafotó)"><figcaption>Kész homlokzat, színes vakolattal</figcaption></figure>
+  <figure><img src="img/g-okker.jpg" width="760" height="570" alt="Sárga vakolatú, kétszintes ház zöld spalettákkal (mintafotó)"><figcaption>Kész homlokzat, színes vakolattal</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="sec stone" id="kezdes" aria-labelledby="h-ke"><div class="wrap">
+ <div class="sec-h">
+  <p class="eyebrow">Így kezdődik</p>
+  <h2 id="h-ke">Az első lépés ingyenes</h2>
+ </div>
+ <ol class="proc" style="margin:0;padding:0">
+  <li><div class="no">1</div><h3>Tanácsadás és felmérés</h3><p>Megnézzük a homlokzatot, és megbeszéljük, mire van szükség. Ez ingyenes.</p></li>
+  <li><div class="no">2</div><h3>A rendszer kiválasztása</h3><p>A felmérés alapján dől el, melyik szigetelőanyag-rendszer való a házra: EPS, XPS, üvegszál vagy ásványi gyapot.</p></li>
+  <li><div class="no">3</div><h3>Kivitelezés</h3><p>Szigetelés, felújítás és állványozás: mindez egy cégtől.</p></li>
+ </ol>
+</div></section>
+
+<section class="sec dark" id="rolunk" aria-labelledby="h-ro"><div class="wrap">
+ <div class="sec-h">
+  <p class="eyebrow">A cégről</p>
+  <h2 id="h-ro">Mintaszigetelő Kft.</h2>
+ </div>
+ <div class="about">
+  <figure style="margin:0"><img src="img/szakember.jpg" width="640" height="944" alt="A kapcsolattartó sárga védősisakban és kék munkaruhában (mintafotó)"><figcaption class="nm">Szabó Márk, kapcsolattartó</figcaption></figure>
+  <div>
+   <p style="margin-top:0">A fő szakmánk a homlokzat: szigetelés, felújítás és állványozás. Emellett festést, vakolást, kőműves munkát és földmunkát is vállalunk.</p>
+   <p>Ha homlokzati munkát tervez, hívjon minket, vagy kérjen ingyenes felmérést. Megnézzük a házat, és elmondjuk, mi szükséges.</p>
+   <div class="q">
+    <blockquote>„Pontosan jöttek, minden nap rendet hagytak maguk után, a homlokzat pedig szép, egyenletes lett. Jó szívvel ajánlom őket.”</blockquote>
+    <cite>Andrea K. · 5 csillag · Google</cite>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec" id="ajanlat" aria-labelledby="h-aj"><div class="wrap">
+ <div class="sec-h">
+  <p class="eyebrow">Kapcsolat</p>
+  <h2 id="h-aj">Kérjen ingyenes tanácsadást és felmérést</h2>
+  <p class="lead">Írja meg, milyen munkára gondol, vagy hívjon minket. Visszahívjuk.</p>
+ </div>
+ <div class="contact">
+  <form class="f" id="urlap" novalidate>
+   <div><label for="nev">Név</label><input id="nev" name="nev" autocomplete="name"></div>
+   <div><label for="tel">Telefonszám</label><input id="tel" name="tel" type="tel" autocomplete="tel"></div>
+   <div><label for="hely">Település</label><input id="hely" name="hely" autocomplete="address-level2"></div>
+   <div><label for="munka">Milyen munka érdekli?</label><select id="munka" name="munka"><option>Homlokzat szigetelés</option><option>Homlokzat felújítás</option><option>Homlokzat állványozás</option><option>Egyéb munka</option></select></div>
+   <div class="full"><label for="uzenet">Üzenet</label><textarea id="uzenet" name="uzenet"></textarea></div>
+   <div class="full"><button class="btn btn-d" type="submit">Felmérést kérek</button></div>
+   <p class="fine full">Bemutató minta: az űrlap nem küld üzenetet.</p>
+   <p class="ok full" id="ok" role="status">Ez a minta nem küld üzenetet. Az éles oldalon itt kapna visszaigazolást.</p>
+  </form>
+  <div class="card">
+   <h3>Elérhetőségek</h3>
+   <dl>
+    <dt>Telefon</dt><dd><a href="#ajanlat">+36 30 000 0000</a></dd>
+    <dt>E-mail</dt><dd><a href="#ajanlat">info@mintaszigetelo.example</a></dd>
+    <dt>Nyitvatartás</dt><dd>Hétfőtől péntekig 8–18<br>Szombaton 10–14<br>Vasárnap zárva</dd>
+    <dt>Munkaterület</dt><dd>Mintaváros</dd>
+   </dl>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<footer class="ft"><div class="wrap">
+ <div>
+  <a class="logo" href="#nyito">Mintaszigetelő <small>KFT.</small></a>
+  <p style="margin-top:12px">Homlokzatszigetelés · felújítás · állványozás · Mintaváros</p>
+ </div>
+ <div class="made">
+  <p>Kitalált szolgáltató, bemutató oldal.</p>
+  <p>Készítette: <a href="https://onlinekatapultstudio.hu" target="_blank" rel="noopener">Online Katapult Stúdió</a></p>
+ </div>
+</div></footer>
+
+<script>
+(function(){
+ var g=document.getElementById('menuGomb'),n=document.getElementById('mn');
+ g.addEventListener('click',function(){var o=n.classList.toggle('open');g.setAttribute('aria-expanded',o)});
+ n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');g.setAttribute('aria-expanded','false')}});
+ document.getElementById('urlap').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block'});
+ var red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ var rv=document.getElementById('rv'),sl=rv.querySelectorAll('.sl'),ix=0,stop=false;
+ if(!red&&sl.length>1){
+  rv.addEventListener('mouseenter',function(){stop=true});rv.addEventListener('mouseleave',function(){stop=false});
+  rv.addEventListener('focusin',function(){stop=true});rv.addEventListener('focusout',function(){stop=false});
+  setInterval(function(){if(stop)return;sl[ix].classList.remove('on');ix=(ix+1)%sl.length;sl[ix].classList.add('on')},5000);
+ }
+ if(!red&&'IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;io.unobserve(x.target);
+   var el=x.target,to=parseFloat(el.dataset.to.replace(',','.')),dec=el.dataset.to.indexOf(',')>-1,t0=null;
+   function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/900),v=to*(1-Math.pow(1-p,3));el.textContent=(dec?v.toFixed(1):Math.round(v)).toString().replace('.',',');if(p<1)requestAnimationFrame(f)}
+   requestAnimationFrame(f)})},{threshold:.6});
+  document.querySelectorAll('[data-to]').forEach(function(e){io.observe(e)});
+ }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="format-detection" content="telephone=no,email=no,address=no,date=no">
+<style>
+@font-face{font-family:"Brygada 1918";src:url(betu/Brygada1918-400-700-latin.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Brygada 1918";src:url(betu/Brygada1918-400-700-latin-ext.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Hanken Grotesk";src:url(betu/hanken-400-latin.woff2) format("woff2");font-weight:400 600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Hanken Grotesk";src:url(betu/hanken-400-latin-ext.woff2) format("woff2");font-weight:400 600;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF}
+</style>
+<title>Fátyolszél Esküvőfotó (mintaoldal)</title>
+
+<style>
+  :root { --ej:#10201C; --feher:#FBFAF6; --nap:#F7B538; --szirom:#F6C3CB; --viz:#BFDCD8; --lang:#EF7B57; --ful:56px; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--ej); color:var(--feher); font-family:'Hanken Grotesk', system-ui, sans-serif; font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  a { color:inherit; }
+  img { display:block; max-width:100%; }
+  :focus-visible { outline:3px solid currentColor; outline-offset:3px; }
+  h1, h2, h3, .ora { font-family:'Brygada 1918', Georgia, serif; font-weight:400; }
+  p { text-wrap:pretty; }
+  h2, h3 { text-wrap:balance; }
+
+  /* ---------- nyitókép (a nagyfoto.html folytatása) ---------- */
+  .hos { position:relative; height:100svh; min-height:600px; overflow:hidden; }
+  .fotok { position:absolute; inset:0; }
+  .fotok img { position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:var(--hely);
+    opacity:0; transform:scale(1.045); transition:opacity .9s ease, transform 3.2s cubic-bezier(.2,.7,.2,1); }
+  .fotok img.latszik { opacity:1; transform:scale(1); }
+  .fotok::after { content:''; position:absolute; inset:0; pointer-events:none;
+    background:
+      linear-gradient(90deg, rgba(8,18,15,.68) 0%, rgba(8,18,15,.42) 26%, rgba(8,18,15,0) 46%),
+      linear-gradient(180deg, rgba(8,18,15,.45) 0%, rgba(8,18,15,0) 17%),
+      linear-gradient(0deg, rgba(8,18,15,.5) 0%, rgba(8,18,15,0) 22%); }
+  header { position:absolute; z-index:2; left:var(--ful); right:var(--ful); top:30px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+  .nev { font:500 27px/1 'Brygada 1918', Georgia, serif; text-decoration:none; }
+  nav { display:flex; align-items:center; gap:30px; font-size:16px; font-weight:500; }
+  nav a { text-decoration:none; white-space:nowrap; padding:6px 0; border-bottom:1px solid transparent; }
+  nav a:hover { border-bottom-color:currentColor; }
+  nav a.irjatok { border:1px solid rgba(251,250,246,.75); border-radius:40px; padding:10px 20px; }
+  nav a.irjatok:hover { background:var(--feher); color:var(--ej); }
+  .szoveg { position:absolute; z-index:2; left:var(--ful); top:clamp(104px, 17svh, 170px); width:min(430px, 33vw); }
+  h1 { font-size:clamp(34px, 3.1vw, 54px); line-height:1.12; letter-spacing:-.008em; white-space:nowrap; text-shadow:0 1px 24px rgba(8,18,15,.45); }
+  .szoveg p { margin-top:20px; max-width:34ch; text-shadow:0 1px 12px rgba(8,18,15,.7); }
+  .gomb { display:inline-block; margin-top:26px; background:var(--feher); color:var(--ej); text-decoration:none; font:600 17px/1.3 'Hanken Grotesk', system-ui, sans-serif; padding:15px 28px; border:0; border-radius:40px; cursor:pointer; transition:transform .2s ease; }
+  .gomb:hover { transform:translateY(-2px); }
+  .also { position:absolute; z-index:2; right:var(--ful); bottom:26px; display:flex; flex-direction:column; align-items:flex-end; gap:9px; }
+  .kockak { display:flex; gap:8px; }
+  .kockak button { width:76px; height:52px; padding:0; border:0; border-radius:3px; overflow:hidden; cursor:pointer; background:var(--ej); opacity:.72; transition:opacity .2s, transform .2s; }
+  .kockak button:hover { opacity:1; transform:translateY(-3px); }
+  .kockak button[aria-pressed="true"] { opacity:1; outline:2px solid var(--feher); outline-offset:2px; }
+  .kockak img { width:100%; height:100%; object-fit:cover; }
+  .minta { font-size:12px; opacity:.85; text-shadow:0 1px 8px rgba(8,18,15,.8); }
+
+  /* ---------- egy nap: a háttér a napszakkal együtt vált ---------- */
+  @property --betu { syntax:'<color>'; inherits:true; initial-value:#10201C; }
+  .nap { --hatter:var(--szirom); --betu:var(--ej); background:var(--hatter); color:var(--betu); transition:background-color .7s ease, color .5s ease, --betu .5s ease; position:relative; overflow:hidden; }
+  .nap[data-ido="igen"] { --hatter:var(--viz); }
+  .nap[data-ido="gyuru"] { --hatter:var(--nap); }
+  .nap[data-ido="csalad"] { --hatter:var(--lang); }
+  .nap[data-ido="tanc"] { --hatter:var(--ej); --betu:var(--feher); }
+  .nap-fej { padding:96px var(--ful) 0; }
+  .nap-fej h2 { font-size:clamp(40px, 5.4vw, 88px); line-height:1.04; letter-spacing:-.015em; }
+  .nap-fej p { margin-top:18px; max-width:44ch; font-size:19px; }
+
+  .pillanat { --kep-sz:min(60vw, 118svh); position:relative; padding:4svh var(--ful) 7svh; min-height:min(92svh, 860px); display:flex; align-items:center; justify-content:flex-end; }
+  .pillanat figure { width:var(--kep-sz); position:relative; }
+  .keret { aspect-ratio:3/2; overflow:hidden; border-radius:4px; box-shadow:0 30px 60px -26px rgba(16,32,28,.55); background:rgba(16,32,28,.15); }
+  .keret img { width:100%; height:112%; max-width:none; object-fit:cover; object-position:var(--hely, 50% 50%); transform:translate3d(0, var(--y, -5%), 0); }
+  /* a szó a háttéren sötét, a fotóra érve fehér (a fehér réteg helyét a script méri) */
+  .ketszin { color:transparent; -webkit-text-fill-color:transparent; -webkit-background-clip:text; background-clip:text;
+    background-image:linear-gradient(var(--feher), var(--feher)), linear-gradient(var(--alap, var(--betu)), var(--alap, var(--betu)));
+    background-repeat:no-repeat; background-position:var(--fx, 0) var(--fy, 0), 0 0; background-size:var(--fw, 0) var(--fh, 0), 100% 100%; }
+  .ora { position:absolute; z-index:2; left:var(--ful); top:50%; padding:.12em .04em .24em 0; font-size:clamp(80px, 15.5vw, 270px); line-height:.9; letter-spacing:-.035em; white-space:nowrap; transform:translate3d(var(--x, 0px), -52%, 0); pointer-events:none; }
+  .ora + figure + .mondat { position:absolute; left:var(--ful); top:calc(50% + clamp(84px, 10.8vw, 182px)); width:min(340px, calc(100vw - var(--kep-sz) - var(--ful) * 2 - 24px)); min-width:220px; font-size:19px; z-index:3; }
+  .pillanat:nth-of-type(even) { justify-content:flex-start; }
+  .pillanat:nth-of-type(even) .ora { left:auto; right:var(--ful); }
+  .pillanat:nth-of-type(even) .ora + figure + .mondat { left:auto; right:var(--ful); }
+  .pillanat.beljebb .ora { left:calc(var(--ful) + 7vw); }
+  .pillanat.beljebb:nth-of-type(even) .ora { left:auto; right:calc(var(--ful) + 7vw); }
+  /* sötétítés azon az oldalon, ahol a szó a fotóra ér */
+  .pillanat .keret { position:relative; }
+  .pillanat .keret::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg, rgba(8,18,15,.62) 0%, rgba(8,18,15,.28) 24%, rgba(8,18,15,0) 44%); }
+  .pillanat:nth-of-type(even) .keret::after { transform:scaleX(-1); }
+
+  /* ---------- jegyesfotó ---------- */
+  .jegyes { background:var(--feher); color:var(--ej); padding:64px var(--ful) 56px; position:relative; overflow:hidden; display:grid; grid-template-columns:minmax(260px, 34fr) 66fr; gap:48px; align-items:center; }
+  .jegyes h2 { font-size:clamp(46px, 5.6vw, 94px); line-height:1.02; letter-spacing:-.02em; }
+  .jegyes .szov p { margin-top:22px; max-width:36ch; font-size:19px; }
+  .ketto { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:26px; align-items:start; }
+  .ketto figure { position:relative; }
+  .ketto figure:nth-child(2) { margin-top:64px; }
+  .ketto .keret { aspect-ratio:auto; width:100%; height:min(560px, 62svh); position:relative; }
+  .ketto .keret::after { content:''; position:absolute; inset:0; background:linear-gradient(0deg, rgba(8,18,15,.6) 0%, rgba(8,18,15,0) 34%); }
+  .ketto figcaption { font:italic 400 clamp(54px, 7vw, 116px)/.9 'Brygada 1918', Georgia, serif; margin-top:-.62em; position:relative; z-index:2; padding:.14em 12px .18em; width:max-content; --alap:#D9582F; }
+  .ketto figure:nth-child(2) figcaption { --alap:#2E6F7E; }
+
+  /* ---------- hogyan dolgozunk ---------- */
+  .menet { background:var(--ej); padding:104px var(--ful) 112px; display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+  .menet h2 { font-size:clamp(40px, 4.6vw, 76px); line-height:1.05; letter-spacing:-.015em; }
+  .menet ol { list-style:none; margin-top:36px; counter-reset:lepes; }
+  .menet li { counter-increment:lepes; display:grid; grid-template-columns:64px 1fr; column-gap:8px; padding:18px 0; border-top:1px solid rgba(251,250,246,.18); }
+  .menet li::before { content:counter(lepes); font:400 46px/1 'Brygada 1918', Georgia, serif; color:var(--nap); grid-row:span 2; }
+  .menet h3 { font-size:26px; line-height:1.2; }
+  .menet li p { opacity:.86; margin-top:4px; max-width:46ch; }
+  .menet figure { transform:rotate(2.2deg); }
+  .menet .keret { aspect-ratio:3/2; }
+  .lebeg { animation:lebeg 7s ease-in-out infinite alternate; }
+  @keyframes lebeg { from { translate:0 -9px; } to { translate:0 9px; } }
+
+  /* ---------- árak ---------- */
+  .arak { background:var(--nap); color:var(--ej); padding:96px var(--ful) 104px; }
+  .arak h2 { font-size:clamp(40px, 5.4vw, 88px); line-height:1.04; letter-spacing:-.015em; }
+  .arak-test { display:grid; grid-template-columns:1.05fr 1fr; gap:48px; margin-top:44px; align-items:stretch; }
+  .arak figure { position:relative; min-height:360px; border-radius:4px; overflow:hidden; }
+  .arak figure img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .cimke { position:absolute; left:12px; bottom:12px; background:rgba(16,32,28,.78); color:var(--feher); font-size:12px; padding:4px 10px; border-radius:20px; }
+  .csomagok { display:flex; flex-direction:column; gap:12px; }
+  .csomag { background:var(--feher); border-radius:6px; padding:24px 26px; display:grid; grid-template-columns:1fr auto; gap:6px 20px; align-items:center; flex:1; transition:transform .25s ease; }
+  .csomag:hover { transform:translateX(-8px); }
+  .csomag h3 { font-size:30px; line-height:1.15; }
+  .csomag p { grid-column:1; }
+  .csomag .ar { grid-column:2; grid-row:1 / span 2; border:1.5px dashed rgba(16,32,28,.5); border-radius:40px; padding:9px 18px; font-size:14px; font-weight:600; white-space:nowrap; }
+  .arak .megj { margin-top:20px; font-size:14px; }
+
+  /* ---------- dátum / űrlap ---------- */
+  .datum { background:var(--szirom); color:var(--ej); padding:84px var(--ful) 88px; display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+  .datum h2 { font-size:clamp(42px, 5.2vw, 84px); line-height:1.02; letter-spacing:-.02em; }
+  .datum .alcim { margin-top:14px; font-size:19px; max-width:40ch; }
+  form { margin-top:26px; display:grid; grid-template-columns:1fr 1fr; gap:14px 14px; scroll-margin-top:24px; }
+  label { display:flex; flex-direction:column; gap:5px; font-size:15px; font-weight:600; }
+  input { font:400 17px/1.3 'Hanken Grotesk', system-ui, sans-serif; color:var(--ej); background:var(--feher); border:1.5px solid transparent; border-radius:8px; padding:12px 14px; width:100%; min-width:0; min-height:48px; -webkit-appearance:none; appearance:none; }
+  input:focus { border-color:var(--ej); outline:none; }
+  form .gomb { grid-column:1 / -1; justify-self:start; margin-top:6px; background:var(--ej); color:var(--feher); }
+  .valasz { grid-column:1 / -1; font-weight:600; min-height:1.55em; }
+  .datum figure { transform:rotate(-2deg); }
+  .datum .keret { aspect-ratio:3/2; }
+
+  footer { background:var(--ej); padding:44px var(--ful) 56px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 32px; align-items:baseline; }
+  footer p { font-size:14px; opacity:.82; }
+
+  .ugro { position:fixed; z-index:6; right:22px; bottom:22px; background:var(--feher); color:var(--ej); text-decoration:none; font-weight:600; padding:14px 22px; border-radius:40px; box-shadow:0 14px 34px -10px rgba(0,0,0,.5); opacity:0; visibility:hidden; transform:translateY(14px); transition:opacity .3s, transform .3s, visibility .3s; }
+  .ugro.van { opacity:1; visibility:visible; transform:none; }
+
+  @media (min-width:821px) and (max-height:660px) {
+    .szoveg { top:96px; }
+    .szoveg p { margin-top:14px; }
+    .gomb { margin-top:18px; }
+  }
+  @media (min-width:821px) and (max-height:800px) {
+    .datum { padding-top:48px; padding-bottom:52px; }
+    .datum h2 { font-size:clamp(40px, 4.4vw, 70px); }
+  }
+
+  @media (max-width:820px) {
+    :root { --ful:20px; }
+    body { font-size:16px; }
+    .hos { display:flex; flex-direction:column; height:auto; min-height:100svh; }
+    .fotok { position:relative; inset:auto; flex:none; height:57svh; min-height:320px; overflow:hidden; }
+    .fotok img { object-position:var(--hely-mobil); }
+    .fotok::after { background:
+      linear-gradient(180deg, rgba(8,18,15,.5) 0%, rgba(8,18,15,0) 24%),
+      linear-gradient(0deg, var(--ej) 0%, rgba(16,32,28,0) 24%); }
+    header { top:16px; }
+    .nev { font-size:23px; }
+    nav a:not(.irjatok) { display:none; }
+    nav { font-size:14px; }
+    nav a.irjatok { padding:8px 14px; }
+    .szoveg { position:static; width:auto; padding:16px var(--ful) 0; }
+    h1 { font-size:clamp(29px, 8.4vw, 38px); }
+    .szoveg p { margin-top:10px; font-size:15.5px; line-height:1.5; max-width:40ch; }
+    .gomb { margin-top:16px; padding:13px 24px; font-size:16px; }
+    .also { position:static; order:3; align-items:flex-start; gap:10px; padding:18px var(--ful) 16px; margin-top:auto; }
+    .kockak button { width:58px; height:44px; }
+
+    .nap-fej { padding-top:64px; padding-bottom:8px; }
+    .nap-fej p, .jegyes .szov p, .datum .alcim { font-size:17px; }
+    .pillanat, .pillanat:nth-of-type(even) { display:block; min-height:0; padding:34px var(--ful) 30px; }
+    .pillanat figure { width:100%; }
+    .ora, .pillanat:nth-of-type(even) .ora, .pillanat.beljebb .ora, .pillanat.beljebb:nth-of-type(even) .ora { position:relative; left:auto; right:auto; top:auto; display:block; font-size:clamp(72px, 25vw, 130px); margin-bottom:-.72em; transform:none; }
+    .pillanat:nth-of-type(even) .ora { text-align:right; }
+    .pillanat .keret::after, .pillanat:nth-of-type(even) .keret::after { transform:none; background:linear-gradient(180deg, rgba(8,18,15,.55) 0%, rgba(8,18,15,0) 36%); }
+    .ora + figure + .mondat, .pillanat:nth-of-type(even) .ora + figure + .mondat { position:static; width:auto; min-width:0; margin-top:14px; font-size:17px; }
+    .pillanat .keret { aspect-ratio:3/2; }
+    .ketto .keret { height:auto; aspect-ratio:3/4; }
+    .ketto figcaption { font-size:clamp(36px, 11vw, 76px); padding-left:8px; padding-right:4px; }
+
+    .jegyes { grid-template-columns:minmax(0, 1fr); gap:32px; padding-top:68px; padding-bottom:64px; }
+    .ketto { gap:12px; }
+    .ketto figure:nth-child(2) { margin-top:48px; }
+    .menet { grid-template-columns:minmax(0, 1fr); gap:36px; padding-top:68px; padding-bottom:72px; }
+    .menet li { grid-template-columns:44px 1fr; }
+    .menet li::before { font-size:36px; }
+    .arak { padding-top:68px; padding-bottom:72px; }
+    .arak-test { grid-template-columns:minmax(0, 1fr); gap:14px; margin-top:28px; }
+    .arak figure { min-height:0; aspect-ratio:3/2; }
+    .csomag { padding:20px; grid-template-columns:1fr; }
+    .csomag h3 { font-size:26px; }
+    .csomag:hover { transform:none; }
+    .csomag .ar { grid-column:1; grid-row:auto; justify-self:start; margin-top:8px; }
+    .datum { grid-template-columns:minmax(0, 1fr); gap:36px; padding-top:40px; padding-bottom:68px; }
+    form { grid-template-columns:1fr; gap:11px; margin-top:22px; scroll-margin-top:14px; }
+    form .gomb { justify-self:stretch; text-align:center; }
+    footer { padding-bottom:96px; }
+    .ugro { right:14px; bottom:14px; padding:12px 18px; font-size:15px; }
+  }
+  @media (max-width:820px) and (max-height:700px) {
+    .fotok { height:46svh; min-height:270px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    html { scroll-behavior:auto; }
+    .fotok img, .gomb, .kockak button, .nap, .ugro, .csomag { transition:none; }
+    .fotok img { transform:none; }
+    .lebeg { animation:none; }
+  }
+</style>
+</head>
+<body>
+
+<main>
+<section class="hos">
+  <header>
+    <a class="nev" href="#">Fátyolszél</a>
+    <nav aria-label="Menü">
+      <a href="#eskuvok">Esküvők</a>
+      <a href="#jegyes">Jegyesfotó</a>
+      <a href="#arak">Árak</a>
+      <a class="irjatok" href="#datum">Írjatok nekünk</a>
+    </nav>
+  </header>
+  <div class="fotok" id="fotok"></div>
+  <div class="szoveg">
+    <h1>Nem kell<br>a&nbsp;kamerába&nbsp;néznetek.</h1>
+    <p>Egész nap veletek vagyunk, és&nbsp;azt fotózzuk, ami magától megtörténik. A&nbsp;páros képekhez kérünk tőletek egy kis külön időt.</p>
+    <a class="gomb" href="#datum">Szabad a&nbsp;dátumunk?</a>
+  </div>
+  <div class="also">
+    <div class="kockak" id="kockak" role="group" aria-label="Nyitóképek"></div>
+    <span class="minta">Mintaoldal, kitalált cég</span>
+  </div>
+</section>
+
+<section class="nap" id="eskuvok" data-ido="reggel" aria-labelledby="nap-cim">
+  <div class="nap-fej">
+    <h2 id="nap-cim">Egy nap, reggeltől hajnalig</h2>
+    <p>Így néz ki egy esküvő abból a&nbsp;szögből, ahonnan ti nem látjátok.</p>
+  </div>
+
+  <article class="pillanat" data-ido="reggel">
+    <h3 class="ora ketszin">Reggel</h3>
+    <figure><div class="keret"><img src="kepek/40742573.jpg" alt="A menyasszony köntösben, a ruhájához ér" loading="lazy"></div></figure>
+    <p class="mondat">A ruha még a&nbsp;vállfán, a&nbsp;kávé már kihűlt. Mi csendben ott vagyunk.</p>
+  </article>
+
+  <article class="pillanat beljebb" data-ido="igen">
+    <h3 class="ora ketszin">Igen.</h3>
+    <figure><div class="keret"><img src="kepek/3292701.jpg" alt="A pár egymásra mosolyog a szertartáson" loading="lazy"></div></figure>
+    <p class="mondat">Nem szólunk bele, és&nbsp;nem állítunk meg senkit. Megvárjuk, amíg egymásra néztek.</p>
+  </article>
+
+  <article class="pillanat" data-ido="gyuru">
+    <h3 class="ora ketszin">Gyűrű</h3>
+    <figure><div class="keret"><img src="kepek/33364765.jpg" alt="Gyűrűhúzás közelről" loading="lazy"></div></figure>
+    <p class="mondat">Két mozdulat az egész, és&nbsp;a&nbsp;kezetek kicsit remeg. Közelről is megvan.</p>
+  </article>
+
+  <article class="pillanat" data-ido="csalad">
+    <h3 class="ora ketszin">Család</h3>
+    <figure><div class="keret"><img src="kepek/18047314.jpg" alt="A vendégek között ülő, nevető pár a szertartáson" loading="lazy"></div></figure>
+    <p class="mondat">Nagymama arca, a&nbsp;barátok nevetése. Ti mindebből keveset láttok, mi viszont figyeljük.</p>
+  </article>
+
+  <article class="pillanat beljebb" data-ido="tanc">
+    <h3 class="ora ketszin">Tánc</h3>
+    <figure><div class="keret"><img src="kepek/27726876.jpg" alt="Tánc a konfettiesőben" loading="lazy" style="--hely:60% 50%"></div></figure>
+    <p class="mondat">Konfetti, gyűrött ing, lerúgott cipő. Addig maradunk, ameddig megbeszéltük.</p>
+  </article>
+</section>
+
+<section class="jegyes" id="jegyes" aria-labelledby="jegyes-cim">
+  <div class="szov">
+    <h2 id="jegyes-cim">Előbb csak ketten.</h2>
+    <p>A jegyesfotó egy közös séta még az&nbsp;esküvő előtt. Mire eljön a&nbsp;nagy nap, már nem zavar titeket a&nbsp;kamera.</p>
+  </div>
+  <div class="ketto">
+    <figure>
+      <div class="keret"><img src="kepek/10213877.jpg" alt="Jegyespár a mezőn, naplementében" loading="lazy"></div>
+      <figcaption class="ketszin">Nyáron</figcaption>
+    </figure>
+    <figure>
+      <div class="keret"><img src="kepek/3875704.jpg" alt="Jegyespár télen, egy kivilágított ablak előtt" loading="lazy" style="--hely:42% 50%"></div>
+      <figcaption class="ketszin">Télen</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="menet" id="igy" aria-labelledby="menet-cim">
+  <div>
+    <h2 id="menet-cim">Így dolgozunk veletek</h2>
+    <ol>
+      <li><h3>Írtok nekünk</h3><p>Az első körhöz elég a&nbsp;dátum és&nbsp;a&nbsp;helyszín.</p></li>
+      <li><h3>Leülünk beszélgetni</h3><p>Elmondjátok, milyen lesz a&nbsp;nap, és&nbsp;mit nem szabad semmiképp kihagynunk.</p></li>
+      <li><h3>Veletek vagyunk</h3><p>Nem rendezünk jeleneteket. A&nbsp;páros képekhez kérünk egy kis külön időt.</p></li>
+      <li><h3>Megkapjátok a&nbsp;képeket</h3><p>Online galériában, amit a&nbsp;családnak is továbbküldhettek.</p></li>
+    </ol>
+  </div>
+  <figure class="lebeg"><div class="keret"><img src="kepek/8057039.jpg" alt="Fotóalbumot lapozó kezek, mellette két csésze" loading="lazy"></div></figure>
+</section>
+
+<section class="arak" id="arak" aria-labelledby="arak-cim">
+  <h2 id="arak-cim">Mennyi időre hívtok?</h2>
+  <div class="arak-test">
+    <figure>
+      <img src="kepek/29040997.jpg" alt="Megterített esküvői asztalok" loading="lazy">
+      <span class="cimke">Mintafotó</span>
+    </figure>
+    <div class="csomagok">
+      <div class="csomag"><h3>Szertartás</h3><p>A fogadalom és&nbsp;a&nbsp;gratulációk.</p><span class="ar">Ide jön az ár</span></div>
+      <div class="csomag"><h3>Fél nap</h3><p>A készülődéstől a&nbsp;vacsoráig.</p><span class="ar">Ide jön az ár</span></div>
+      <div class="csomag"><h3>Egész nap</h3><p>Reggeltől a&nbsp;menyecsketáncig.</p><span class="ar">Ide jön az ár</span></div>
+    </div>
+  </div>
+  <p class="megj">Mintaoldal: a&nbsp;csomagokat és&nbsp;az árakat a&nbsp;valódi fotós adja meg.</p>
+</section>
+
+<section class="datum" id="datum" aria-labelledby="datum-cim">
+  <div>
+    <h2 id="datum-cim">Szabad a&nbsp;dátumunk?</h2>
+    <p class="alcim">Írjátok meg a&nbsp;napot és&nbsp;a&nbsp;helyet, és&nbsp;válaszolunk.</p>
+    <form id="urlap" method="dialog" autocomplete="off">
+      <label>A neveitek<input type="text" name="nevek"></label>
+      <label>Telefon vagy e-mail<input type="text" name="elerhetoseg"></label>
+      <label>Az esküvő napja<input type="date" name="nap"></label>
+      <label>Helyszín<input type="text" name="hely"></label>
+      <button class="gomb" type="submit">Elküldöm a&nbsp;dátumot</button>
+      <p class="valasz" id="valasz" role="status"></p>
+    </form>
+  </div>
+  <figure class="lebeg"><div class="keret"><img src="kepek/38603721.jpg" alt="Nevető pár: a vőlegény a menyasszony ruhaujját húzza a mezőn" loading="lazy"></div></figure>
+</section>
+</main>
+
+<footer>
+  <p class="nev">Fátyolszél</p>
+  <p>Mintaoldal, kitalált cég. Az űrlap nem küld el semmit. Mintafotók: Pexels.</p>
+</footer>
+
+<a class="ugro" id="ugro" href="#datum">Szabad a&nbsp;dátumunk?</a>
+
+<script>
+/* ---- nyitókép-váltó (a nagyfoto.html-ből) ---- */
+const FOTOK = [
+  { id:'39988497', hely:'50% 30%', mobil:'38% 50%', alt:'Csók a fátyol alatt, naplementében' },
+  { id:'39740579', hely:'50% 22%', mobil:'46% 50%', alt:'Nevető pár a templomajtóban, rizsesőben' },
+  { id:'10360902', hely:'50% 30%', mobil:'50% 50%', alt:'Tánc a sátorban, lámpafüzérek alatt' },
+  { id:'15865451', hely:'50% 56%', mobil:'53% 50%', alt:'Nevető pár ölelkezik a búzamezőn' }
+];
+const keres = new URLSearchParams(location.search);
+const doboz = document.getElementById('fotok'), kockak = document.getElementById('kockak');
+let most = Math.min(Math.max((+keres.get('f') || 1) - 1, 0), FOTOK.length - 1);
+FOTOK.forEach((f, i) => {
+  const kep = new Image();
+  kep.src = `kepek/${f.id}.jpg`; kep.alt = f.alt;
+  kep.style.setProperty('--hely', f.hely);
+  kep.style.setProperty('--hely-mobil', f.mobil);
+  doboz.appendChild(kep);
+  const g = document.createElement('button');
+  g.type = 'button'; g.setAttribute('aria-label', `${i + 1}. kép: ${f.alt}`);
+  g.innerHTML = `<img src="kepek/${f.id}.jpg" alt="" style="object-position:${f.mobil}">`;
+  g.addEventListener('click', () => valt(i));
+  kockak.appendChild(g);
+});
+function valt(i) {
+  most = (i + FOTOK.length) % FOTOK.length;
+  [...doboz.children].forEach((k, n) => { k.classList.toggle('latszik', n === most); k.setAttribute('aria-hidden', n !== most); });
+  [...kockak.children].forEach((g, n) => g.setAttribute('aria-pressed', n === most));
+}
+requestAnimationFrame(() => requestAnimationFrame(() => valt(most)));
+
+/* ---- napszak, lebegő szavak, finom parallaxis ---- */
+const nap = document.querySelector('.nap');
+const pillanatok = [...document.querySelectorAll('.pillanat')];
+const keretek = [...document.querySelectorAll('.pillanat .keret img, .ketto .keret img')];
+const ugro = document.getElementById('ugro'), hos = document.querySelector('.hos'), datum = document.getElementById('datum');
+const szavak = [...document.querySelectorAll('.ketszin')].map(sz => [sz, sz.closest('.pillanat, figure').querySelector('.keret')]);
+const nyugi = matchMedia('(prefers-reduced-motion: reduce)');
+let var_ = false;
+function igazit() {
+  var_ = false;
+  const h = innerHeight, kozep = h * .55;
+  let ido = pillanatok[0].dataset.ido;
+  pillanatok.forEach((p, n) => {
+    const r = p.getBoundingClientRect();
+    if (r.top < kozep) ido = p.dataset.ido;
+    const t = Math.max(-1, Math.min(1, (r.top + r.height / 2 - h / 2) / h));
+    const irany = n % 2 ? -1 : 1;
+    p.querySelector('.ora').style.setProperty('--x', nyugi.matches || innerWidth <= 820 ? '0px' : `${(Math.abs(t) * 46 * irany).toFixed(1)}px`);
+  });
+  nap.dataset.ido = ido;
+  szinez();
+  keretek.forEach(k => {
+    const r = k.parentElement.getBoundingClientRect();
+    const t = Math.max(-1, Math.min(1, (r.top + r.height / 2 - h / 2) / h));
+    k.style.setProperty('--y', nyugi.matches ? '-5%' : `${(-5.3 - t * 5).toFixed(2)}%`);
+  });
+  const d = datum.getBoundingClientRect();
+  ugro.classList.toggle('van', hos.getBoundingClientRect().bottom < h * .35 && d.top > h * .75);
+}
+function szinez() {
+  szavak.forEach(([szo, keret]) => {
+    const a = szo.getBoundingClientRect(), b = keret.getBoundingClientRect();
+    const x = Math.max(0, b.left - a.left), y = Math.max(0, b.top - a.top);
+    const w = Math.max(0, Math.min(a.right, b.right) - a.left - x), h = Math.max(0, Math.min(a.bottom, b.bottom) - a.top - y);
+    szo.style.setProperty('--fx', `${x.toFixed(1)}px`); szo.style.setProperty('--fy', `${y.toFixed(1)}px`);
+    szo.style.setProperty('--fw', `${w.toFixed(1)}px`); szo.style.setProperty('--fh', `${h.toFixed(1)}px`);
+  });
+}
+function kerj() { if (!var_) { var_ = true; requestAnimationFrame(igazit); } }
+addEventListener('scroll', kerj, { passive:true });
+addEventListener('resize', kerj);
+addEventListener('load', kerj);
+if (document.fonts) document.fonts.ready.then(kerj);
+igazit();
+
+/* ---- az űrlap semmit nem küld el ---- */
+document.getElementById('urlap').addEventListener('submit', e => {
+  e.preventDefault();
+  document.getElementById('valasz').textContent = 'Ez minta: az üzenet nem ment el sehova.';
+});
+document.querySelector('.nev[href="#"]').addEventListener('click', e => { e.preventDefault(); scrollTo({ top:0 }); });
+</script>
+</body>
+</html>
